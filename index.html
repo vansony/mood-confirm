@@ -43,6 +43,16 @@ textarea{font:inherit;font-size:16px;width:100%;min-height:72px;padding:10px;bor
 .saved{font-size:12px;color:var(--mute);min-height:16px}
 .ex img,.gen img{cursor:zoom-in}
 .saved.err,.sync.err{color:var(--hold)}
+.pic{position:relative}
+.pic canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;border-radius:8px}
+.pic.draw canvas{pointer-events:auto;touch-action:none;cursor:crosshair}
+.pic.draw img{cursor:crosshair}
+.tools{margin-top:12px;display:grid;gap:6px}
+.tools button{font-size:14px;min-height:44px}
+.t-pen{border-color:#e02020;color:#e02020}.t-pen[aria-pressed=true]{background:#e02020;color:#fff}
+.t-er{border-color:var(--ink);color:var(--ink)}.t-er[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.t-clr{border-color:var(--mute);color:var(--mute);font-weight:500}
+.hint{font-size:12px;color:var(--mute);margin:0;min-height:0}
 #box{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:9;display:flex;align-items:center;justify-content:center;overflow:auto;cursor:zoom-out}
 #box[hidden]{display:none}
 #box img{max-width:100vw;max-height:100vh;object-fit:contain}
@@ -77,11 +87,17 @@ list.innerHTML = CUTS.map(c => `
  <h2>${c.n}<span>${P}</span></h2>
  <div class="row" style="--n:${c.gens.length};grid-template-columns:minmax(0,1fr) minmax(0,${c.gens.length > 1 ? 3 : 2}fr)">
   <div class="ex"><p class="lbl">예시컷</p><img src="img/${c.ex}" alt="${c.n} 예시컷" loading="lazy" decoding="async">
-   <div class="fit"><p class="lbl">실착용컷</p><img src="img/${c.fit}" alt="${c.n} 실착용컷" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></div></div>
+   <div class="fit"><p class="lbl">실착용컷</p><img src="img/${c.fit}" alt="${c.n} 실착용컷" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></div>
+   <div class="tools">
+    <button class="t-pen" data-tool="pen" aria-pressed="false" type="button">빨간펜</button>
+    <button class="t-er" data-tool="er" aria-pressed="false" type="button">지우개</button>
+    ${c.gens.map(([f,l]) => `<button class="t-clr" data-clear="${keyOf(f)}" type="button">${c.gens.length > 1 ? l.replace("최종무드컷", "") + " " : ""}전체 지우기</button>`).join("")}
+    <p class="hint"></p>
+   </div></div>
   <div class="gens">${c.gens.map(([f,l]) => `
    <div class="gen" id="g-${keyOf(f)}" data-k="${keyOf(f)}">
     <p class="lbl">${l}</p>
-    <img src="img/${f}" alt="${c.n} ${l}" loading="lazy" decoding="async">
+    <div class="pic"><img src="img/${f}" alt="${c.n} ${l}" loading="lazy" decoding="async"><canvas aria-label="${c.n} ${l} 표시"></canvas></div>
     <div class="btns">
      <button class="b-ok" data-v="ok" type="button">통과</button>
      <button class="b-fix" data-v="fix" type="button">수정</button>
@@ -134,17 +150,25 @@ async function flush(){
  if (!API || busy || !pending.size) return;
  busy = true;
  for (const k of [...pending]) {
-  const s = state[k] || {};
-  const sent = s.updated;
-  setMsg(k, "저장 중…");
+  const mb = baseOf(k), base = mb ? mb[0] : k;
+  let body, sent, now;
+  if (mb) {
+   const r = MARKROW[k]; if (!r) { pending.delete(k); savePending(); continue; }
+   sent = r.ver; now = () => MARKROW[k]?.ver;
+   body = {key:k, cut:META[base].cut, label:META[base].label + " 표시", status:"", note:r.note, updated:sent};
+  } else {
+   const s = state[k] || {};
+   sent = s.updated; now = () => (state[k]||{}).updated;
+   body = {key:k, cut:META[k]?.cut, label:META[k]?.label, status:NAME[s.status]||"", note:s.note||"", updated:sent};
+  }
+  setMsg(base, "저장 중…");
   try {
-   const r = await fetch(API, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"},
-    body: JSON.stringify({key:k, cut:META[k]?.cut, label:META[k]?.label, status:NAME[s.status]||"", note:s.note||"", updated:sent})});
+   const r = await fetch(API, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body: JSON.stringify(body)});
    const j = await r.json();
    if (!j.ok) throw new Error(j.error || "fail");
-   if ((state[k]||{}).updated === sent) { pending.delete(k); savePending(); setMsg(k, "저장됨"); }
+   if (now() === sent) { pending.delete(k); savePending(); if (![...pending].some(p => p === base || p.startsWith(base + "_m"))) setMsg(base, "저장됨"); }
   } catch(e) {
-   setMsg(k, "저장 안 됨, 다시 시도할게", true);
+   setMsg(base, "저장 안 됨, 다시 시도할게", true);
    busy = false; clearTimeout(retryT); retryT = setTimeout(flush, 5000); return;
   }
  }
@@ -165,6 +189,7 @@ async function load(){
    state[row.key] = {status: CODE[row.status] || "", note: row.note || "", updated: row.updated};
   });
   saveLocal(); Object.keys(state).forEach(paint); summary();
+  applyMarkRows(j.rows);
   setSync("");
   flush();
  } catch(e) { setSync("기록을 못 불러왔어. 새로고침해줘.", true); }
@@ -177,6 +202,10 @@ function save(k){
  if (API) flush(); else setMsg(k, "이 기기에만 저장됨");
 }
 list.addEventListener("click", e => {
+ const tb = e.target.closest("[data-tool]");
+ if (tb) { setTool(tb.closest("section").id.slice(4), tb.dataset.tool); return; }
+ const cb = e.target.closest("[data-clear]");
+ if (cb) { const k = cb.dataset.clear; if ((MARKS[k]||[]).length) { MARKS[k] = []; redraw(k); saveMarks(k); } return; }
  const im = e.target.closest(".ex img,.gen img");
  if (im) { openBox(im); return; }
  const b = e.target.closest("button[data-v]"); if(!b) return;
@@ -198,6 +227,120 @@ function openBox(im){ boxImg.src = im.src; boxImg.alt = im.alt; box.hidden = fal
 function closeBox(){ box.hidden = true; boxImg.src = ""; document.body.style.overflow = ""; }
 box.addEventListener("click", closeBox);
 addEventListener("keydown", e => { if (e.key === "Escape" && !box.hidden) closeBox(); });
+// ---- 빨간펜 표시 ----
+const MK = LS + "-marks";
+let MARKS = {}, MARKN = {}, MARKROW = {};
+try { const m = JSON.parse(localStorage.getItem(MK) || "{}"); MARKS = m.marks || {}; MARKN = m.n || {}; MARKROW = m.rows || {}; } catch(e) {}
+const saveMarksLocal = () => { try { localStorage.setItem(MK, JSON.stringify({marks:MARKS, n:MARKN, rows:MARKROW})); } catch(e) {} };
+const baseOf = key => { const m = /^(.+)_m(\d+)$/.exec(key); return m && META[m[1]] ? [m[1], +m[2]] : null; };
+function enc(strokes, step){
+ const out = strokes.map(s => {
+  const kept = [];
+  s.forEach((p, i) => { const l = kept[kept.length-1]; if (!l || i === s.length-1 || Math.hypot(p[0]-l[0], p[1]-l[1]) >= step) kept.push(p); });
+  return kept.map(p => Math.round(p[0]*999) + "," + Math.round(p[1]*999)).join(" ");
+ }).join(";");
+ return out;
+}
+function dec(str){
+ if (!str) return [];
+ return str.split(";").map(s => s.trim()).filter(Boolean).map(s => s.split(" ").map(p => { const [x,y] = p.split(",").map(Number); return [x/999, y/999]; }).filter(p => isFinite(p[0]) && isFinite(p[1])));
+}
+const CH = 1900, MAXCH = 20;
+function saveMarks(k){
+ const strokes = MARKS[k] || [];
+ let step = 0.003, s = enc(strokes, step);
+ while (s.length > CH * MAXCH && step < 0.2) { step *= 1.5; s = enc(strokes, step); }
+ const parts = [];
+ for (let i = 0; i < s.length; i += CH) parts.push(s.slice(i, i + CH));
+ const old = MARKN[k] || 0, ver = new Date().toISOString();
+ for (let i = 0; i < Math.max(parts.length, old); i++) {
+  const key = `${k}_m${i}`;
+  MARKROW[key] = {note: i < parts.length ? "M" + parts[i] : "", ver};
+  pending.add(key);
+ }
+ MARKN[k] = parts.length;
+ saveMarksLocal(); savePending();
+ if (API) flush(); else setMsg(k, "이 기기에만 저장됨");
+}
+function applyMarkRows(rows){
+ const got = {};
+ rows.forEach(row => {
+  const b = baseOf(row.key); if (!b) return;
+  (got[b[0]] ||= [])[b[1]] = row.note || "";
+ });
+ Object.keys(META).forEach(k => {
+  if ([...pending].some(p => p.startsWith(k + "_m"))) return;
+  const arr = got[k] || [];
+  let n = 0; arr.forEach((v, i) => { if (v) n = i + 1; });
+  MARKS[k] = dec(arr.slice(0, n).map(v => (v || "").replace(/^M/, "")).join(""));
+  MARKN[k] = n;
+ });
+ saveMarksLocal();
+ Object.keys(META).forEach(redraw);
+}
+const TOOL = {};
+const canvasOf = k => document.querySelector(`#g-${k} canvas`);
+function redraw(k){
+ const cv = canvasOf(k); if (!cv) return;
+ const w = cv.clientWidth, h = cv.clientHeight, d = devicePixelRatio || 1;
+ if (!w || !h) return;
+ if (cv.width !== Math.round(w*d) || cv.height !== Math.round(h*d)) { cv.width = Math.round(w*d); cv.height = Math.round(h*d); }
+ const c = cv.getContext("2d");
+ c.clearRect(0, 0, cv.width, cv.height);
+ c.strokeStyle = "#ff1a1a"; c.lineCap = c.lineJoin = "round"; c.lineWidth = Math.max(3, w * 0.008) * d;
+ (MARKS[k] || []).concat(cur && cur.k === k ? [cur.pts] : []).forEach(s => {
+  c.beginPath();
+  s.forEach((p, i) => { const x = p[0]*cv.width, y = p[1]*cv.height; i ? c.lineTo(x, y) : c.moveTo(x, y); });
+  if (s.length === 1) c.lineTo(s[0][0]*cv.width + 0.1, s[0][1]*cv.height);
+  c.stroke();
+ });
+}
+let cur = null, erased = false;
+const pt = (cv, e) => { const r = cv.getBoundingClientRect(); return [Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)), Math.min(1, Math.max(0, (e.clientY - r.top) / r.height))]; };
+function segDist(p, a, b, w, h){
+ const ax = a[0]*w, ay = a[1]*h, bx = b[0]*w, by = b[1]*h, px = p[0]*w, py = p[1]*h;
+ const dx = bx-ax, dy = by-ay, L = dx*dx + dy*dy;
+ const t = L ? Math.max(0, Math.min(1, ((px-ax)*dx + (py-ay)*dy) / L)) : 0;
+ return Math.hypot(px - (ax + t*dx), py - (ay + t*dy));
+}
+function eraseAt(k, cv, p){
+ const w = cv.clientWidth, h = cv.clientHeight, lim = Math.max(14, w * 0.03);
+ const before = (MARKS[k] || []).length;
+ MARKS[k] = (MARKS[k] || []).filter(s => !s.some((q, i) => segDist(p, q, s[i+1] || q, w, h) < lim));
+ if (MARKS[k].length !== before) { erased = true; redraw(k); }
+}
+list.addEventListener("pointerdown", e => {
+ const cv = e.target.closest("canvas"); if (!cv) return;
+ const g = cv.closest(".gen"), k = g.dataset.k, mode = TOOL[META[k].cut]; if (!mode) return;
+ e.preventDefault(); cv.setPointerCapture(e.pointerId);
+ if (mode === "pen") { cur = {k, id: e.pointerId, pts: [pt(cv, e)]}; redraw(k); }
+ else { erased = false; cur = {k, id: e.pointerId, er: true, pts: []}; eraseAt(k, cv, pt(cv, e)); }
+});
+list.addEventListener("pointermove", e => {
+ if (!cur || e.pointerId !== cur.id) return;
+ const cv = canvasOf(cur.k);
+ if (cur.er) eraseAt(cur.k, cv, pt(cv, e));
+ else { (e.getCoalescedEvents ? e.getCoalescedEvents() : [e]).forEach(ev => cur.pts.push(pt(cv, ev))); redraw(cur.k); }
+});
+function endStroke(e){
+ if (!cur || e.pointerId !== cur.id) return;
+ const {k, er, pts} = cur; cur = null;
+ if (er) { if (erased) saveMarks(k); return; }
+ (MARKS[k] ||= []).push(pts); redraw(k); saveMarks(k);
+}
+list.addEventListener("pointerup", endStroke);
+list.addEventListener("pointercancel", endStroke);
+function setTool(n, mode){
+ TOOL[n] = TOOL[n] === mode ? null : mode;
+ const sec = document.getElementById("cut-" + n);
+ sec.querySelectorAll("[data-tool]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.tool === TOOL[n])));
+ sec.querySelectorAll(".pic").forEach(p => p.classList.toggle("draw", !!TOOL[n]));
+ sec.querySelector(".hint").textContent = TOOL[n] === "pen" ? "무드컷 위에 그려. 다 그리면 빨간펜을 다시 눌러 꺼." : TOOL[n] === "er" ? "지울 선을 무드컷 위에서 눌러." : "";
+}
+const ro = new ResizeObserver(es => es.forEach(en => redraw(en.target.closest(".gen").dataset.k)));
+document.querySelectorAll(".pic").forEach(p => { ro.observe(p); p.querySelector("img").addEventListener("load", () => redraw(p.closest(".gen").dataset.k)); });
+Object.keys(META).forEach(redraw);
+
 Object.keys(state).forEach(paint); summary(); load();
 
 
