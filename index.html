@@ -91,7 +91,7 @@ list.innerHTML = CUTS.map(c => `
    <div class="tools">
     <button class="t-pen" data-tool="pen" aria-pressed="false" type="button">빨간펜</button>
     <button class="t-er" data-tool="er" aria-pressed="false" type="button">지우개</button>
-    ${c.gens.map(([f,l]) => `<button class="t-clr" data-clear="${keyOf(f)}" type="button">${c.gens.length > 1 ? l.replace("최종무드컷", "") + " " : ""}전체 지우기</button>`).join("")}
+    ${c.gens.map(([f,l]) => `<button class="t-clr" data-clear="${keyOf(f)}" type="button">${c.gens.length > 1 ? l.replace("최종", "") + " " : ""}전체 지우기</button>`).join("")}
     <p class="hint"></p>
    </div></div>
   <div class="gens">${c.gens.map(([f,l]) => `
