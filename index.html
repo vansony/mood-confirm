@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1월 룩북 무드컷 컨펌</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f4f2,#121212);--card:light-dark(#ffffff,#1d1d1d);--ink:light-dark(#151515,#f2f2f2);--mute:light-dark(#6b6b6b,#a5a5a5);--line:light-dark(#e2e2de,#2c2c2c);--ok:#1f9d55;--fix:#e0a800;--hold:#d63b3b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+header{max-width:1400px;margin:0 auto;padding:28px 16px 8px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(24px,4vw,40px);line-height:1.1;margin:0;font-weight:700}
+.sum{display:flex;gap:8px;flex-wrap:wrap;font-size:14px}
+.pill{padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.pill b{margin-left:4px}
+.sync{font-size:13px;color:var(--mute);width:100%}
+main{max-width:1400px;margin:0 auto;padding:8px 16px 80px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:18px 0;padding:14px}
+section h2{font-size:18px;margin:0 0 12px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+section h2 span{font-size:14px;font-weight:400;color:var(--mute)}
+.row{display:grid;gap:12px;align-items:start}
+.lbl{font-size:13px;color:var(--mute);margin:0 0 6px}
+.ex img,.gen img{width:100%;height:auto;display:block;border-radius:8px;background:var(--line)}
+.gens{display:grid;grid-template-columns:repeat(var(--n,1),minmax(0,1fr));gap:12px}
+.gen{display:flex;flex-direction:column;gap:8px}
+.gen img{outline:4px solid transparent;outline-offset:-4px;transition:outline-color .15s}
+.gen[data-s=ok] img{outline-color:var(--ok)}
+.gen[data-s=fix] img{outline-color:var(--fix)}
+.gen[data-s=hold] img{outline-color:var(--hold)}
+.btns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+button{font:inherit;font-weight:700;font-size:15px;min-height:46px;border-radius:10px;border:2px solid;cursor:pointer;background:transparent}
+button:focus-visible,textarea:focus-visible{outline:3px solid #4a90e2;outline-offset:2px}
+.b-ok{border-color:var(--ok);color:var(--ok)}.b-fix{border-color:var(--fix);color:var(--fix)}.b-hold{border-color:var(--hold);color:var(--hold)}
+.gen[data-s=ok] .b-ok{background:var(--ok);color:#fff}
+.gen[data-s=fix] .b-fix{background:var(--fix);color:#1a1a1a}
+.gen[data-s=hold] .b-hold{background:var(--hold);color:#fff}
+textarea{font:inherit;font-size:16px;width:100%;min-height:72px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+.saved{font-size:12px;color:var(--mute);min-height:16px}
+.ex img,.gen img{cursor:zoom-in}
+.saved.err,.sync.err{color:var(--hold)}
+#box{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:9;display:flex;align-items:center;justify-content:center;overflow:auto;cursor:zoom-out}
+#box[hidden]{display:none}
+#box img{max-width:100vw;max-height:100vh;object-fit:contain}
+@media(max-width:700px){main,header{padding-inline:8px}section{padding:10px}.btns button{font-size:14px;min-height:44px}}
+@media(prefers-reduced-motion:reduce){.gen img{transition:none}}
+</style>
+</head>
+<body>
+<header>
+<h1>1월 룩북 무드컷 컨펌</h1>
+<div class="sum" id="sum"></div>
+<div class="sync" id="sync"></div>
+</header>
+<main id="list"></main>
+<div id="box" hidden><img alt=""></div>
+<script>
+{
+const P = "마스걸 아플리케 후드집업 · 네이비";
+const CUTS = [
+ {n:"01", ex:"01_ex.png", gens:[["01_mood_5.jpg","최종무드컷_5"]]},
+ {n:"02", ex:"02_ex.png", gens:[["02_mood_3.jpg","최종무드컷_3"],["02_mood_4.jpg","최종무드컷_4"]]},
+ {n:"03", ex:"03_ex.png", gens:[["03_mood_3.jpg","최종무드컷_3"]]},
+ {n:"04", ex:"04_ex.png", gens:[["04_mood_1.jpg","최종무드컷_1"]]},
+ {n:"05", ex:"05_ex.png", gens:[["05_mood_2.jpg","최종무드컷_2"]]}
+];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const keyOf = f => f.replace(/\.[^.]+$/, "");
+const state = {};
+const list = document.getElementById("list");
+list.innerHTML = CUTS.map(c => `
+<section id="cut-${c.n}">
+ <h2>${c.n}<span>${P}</span></h2>
+ <div class="row" style="--n:${c.gens.length};grid-template-columns:minmax(0,1fr) minmax(0,${c.gens.length}fr)">
+  <div class="ex"><p class="lbl">예시컷</p><img src="img/${c.ex}" alt="${c.n} 예시컷" loading="lazy" decoding="async"></div>
+  <div class="gens">${c.gens.map(([f,l]) => `
+   <div class="gen" id="g-${keyOf(f)}" data-k="${keyOf(f)}">
+    <p class="lbl">${l}</p>
+    <img src="img/${f}" alt="${c.n} ${l}" loading="lazy" decoding="async">
+    <div class="btns">
+     <button class="b-ok" data-v="ok" type="button">통과</button>
+     <button class="b-fix" data-v="fix" type="button">수정</button>
+     <button class="b-hold" data-v="hold" type="button">보류</button>
+    </div>
+    <textarea id="note-${keyOf(f)}" placeholder="수정사항 입력"></textarea>
+    <div class="saved"></div>
+   </div>`).join("")}
+  </div>
+ </div>
+</section>`).join("");
+
+const LS = "mood-confirm-v1";
+try { Object.assign(state, JSON.parse(localStorage.getItem(LS) || "{}")); } catch(e) {}
+const saveLocal = () => { try { localStorage.setItem(LS, JSON.stringify(state)); } catch(e) {} };
+
+function paint(k){
+ const el = document.getElementById("g-"+k); if(!el) return;
+ const s = state[k] || {};
+ el.dataset.s = s.status || "";
+ const ta = el.querySelector("textarea");
+ if (document.activeElement !== ta && ta.value !== (s.note || "")) ta.value = s.note || "";
+}
+function summary(){
+ const all = CUTS.flatMap(c => c.gens.map(g => keyOf(g[0])));
+ const cnt = {ok:0,fix:0,hold:0};
+ all.forEach(k => { const s = state[k]?.status; if (s in cnt) cnt[s]++; });
+ const left = all.length - cnt.ok - cnt.fix - cnt.hold;
+ document.getElementById("sum").innerHTML =
+  `<span class="pill" style="border-color:var(--ok)">통과<b>${cnt.ok}</b></span>`+
+  `<span class="pill" style="border-color:var(--fix)">수정<b>${cnt.fix}</b></span>`+
+  `<span class="pill" style="border-color:var(--hold)">보류<b>${cnt.hold}</b></span>`+
+  `<span class="pill">남음<b>${left}</b></span>`;
+}
+const API = "";
+const NAME = {ok:"통과",fix:"수정",hold:"보류"};
+const CODE = {"통과":"ok","수정":"fix","보류":"hold"};
+const META = {};
+CUTS.forEach(c => c.gens.forEach(([f,l]) => META[keyOf(f)] = {cut:c.n, label:l}));
+const syncEl = document.getElementById("sync");
+const setSync = (t, err) => { syncEl.textContent = t; syncEl.classList.toggle("err", !!err); };
+const msgOf = k => document.querySelector(`#g-${k} .saved`);
+function setMsg(k, t, err){ const m = msgOf(k); if (m) { m.textContent = t; m.classList.toggle("err", !!err); } }
+
+let pending;
+try { pending = new Set(JSON.parse(localStorage.getItem(LS + "-pending") || "[]")); } catch(e) { pending = new Set(); }
+const savePending = () => { try { localStorage.setItem(LS + "-pending", JSON.stringify([...pending])); } catch(e) {} };
+let busy = false, retryT = null;
+async function flush(){
+ if (!API || busy || !pending.size) return;
+ busy = true;
+ for (const k of [...pending]) {
+  const s = state[k] || {};
+  const sent = s.updated;
+  setMsg(k, "저장 중…");
+  try {
+   const r = await fetch(API, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"},
+    body: JSON.stringify({key:k, cut:META[k]?.cut, label:META[k]?.label, status:NAME[s.status]||"", note:s.note||"", updated:sent})});
+   const j = await r.json();
+   if (!j.ok) throw new Error(j.error || "fail");
+   if ((state[k]||{}).updated === sent) { pending.delete(k); savePending(); setMsg(k, "저장됨"); }
+  } catch(e) {
+   setMsg(k, "저장 안 됨, 다시 시도할게", true);
+   busy = false; clearTimeout(retryT); retryT = setTimeout(flush, 5000); return;
+  }
+ }
+ busy = false;
+ if (pending.size) flush();
+}
+async function load(){
+ if (!API) { setSync("저장 주소 연결 전이라 지금은 이 기기에만 남아."); return; }
+ setSync("불러오는 중…");
+ try {
+  const r = await fetch(API + "?t=" + Date.now());
+  const j = await r.json();
+  if (!j.ok) throw new Error();
+  j.rows.forEach(row => {
+   if (!META[row.key]) return;
+   const loc = state[row.key];
+   if (pending.has(row.key) && loc && (loc.updated||"") > (row.updated||"")) return;
+   state[row.key] = {status: CODE[row.status] || "", note: row.note || "", updated: row.updated};
+  });
+  saveLocal(); Object.keys(state).forEach(paint); summary();
+  setSync("누른 버튼과 메모는 바로 저장되고, 다시 열어도 그대로 보여.");
+  flush();
+ } catch(e) { setSync("기록을 못 불러왔어. 새로고침해줘.", true); }
+}
+const timers = {};
+function save(k){
+ state[k] = {...(state[k]||{}), updated: new Date().toISOString()};
+ saveLocal(); summary();
+ pending.add(k); savePending();
+ if (API) flush(); else setMsg(k, "이 기기에만 저장됨");
+}
+list.addEventListener("click", e => {
+ const im = e.target.closest(".ex img,.gen img");
+ if (im) { openBox(im); return; }
+ const b = e.target.closest("button[data-v]"); if(!b) return;
+ const g = b.closest(".gen"), k = g.dataset.k;
+ const cur = state[k]?.status;
+ state[k] = {...(state[k]||{}), status: cur === b.dataset.v ? "" : b.dataset.v};
+ paint(k); save(k);
+});
+list.addEventListener("input", e => {
+ if (e.target.tagName !== "TEXTAREA") return;
+ const g = e.target.closest(".gen"), k = g.dataset.k;
+ state[k] = {...(state[k]||{}), note: e.target.value};
+ clearTimeout(timers[k]);
+ setMsg(k, "입력 중…");
+ timers[k] = setTimeout(() => save(k), 700);
+});
+const box = document.getElementById("box"), boxImg = box.querySelector("img");
+function openBox(im){ boxImg.src = im.src; boxImg.alt = im.alt; box.hidden = false; document.body.style.overflow = "hidden"; }
+function closeBox(){ box.hidden = true; boxImg.src = ""; document.body.style.overflow = ""; }
+box.addEventListener("click", closeBox);
+addEventListener("keydown", e => { if (e.key === "Escape" && !box.hidden) closeBox(); });
+Object.keys(state).forEach(paint); summary(); load();
+
+
+}
+</script>
+</body>
+</html>
