@@ -8,61 +8,61 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f4f4f2,#121212);--card:light-dark(#ffffff,#1d1d1d);--ink:light-dark(#151515,#f2f2f2);--mute:light-dark(#6b6b6b,#a5a5a5);--line:light-dark(#e2e2de,#2c2c2c);--ok:#1f9d55;--fix:#e0a800;--hold:#d63b3b}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light dark;--bg:light-dark(#f4f4f2,#121212);--card:light-dark(#ffffff,#1d1d1d);--ink:light-dark(#151515,#f2f2f2);--mute:light-dark(#6b6b6b,#a5a5a5);--line:light-dark(#e2e2de,#2c2c2c);--ok:#1f9d55;--fix:#e0a800;--hold:#d63b3b;--okbg:light-dark(rgba(31,157,85,.13),rgba(31,157,85,.2));--note:light-dark(#f7f3e6,#2a271d)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
-header{max-width:1400px;margin:0 auto;padding:28px 16px 8px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+header{max-width:1600px;margin:0 auto;padding:28px 16px 8px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
 h1{font-size:clamp(24px,4vw,40px);line-height:1.1;margin:0;font-weight:700}
+h1 small{font-size:.5em;font-weight:500;color:var(--mute);margin-left:8px}
 .sum{display:flex;gap:8px;flex-wrap:wrap;font-size:14px}
 .pill{padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
 .pill b{margin-left:4px}
 .sync{font-size:13px;color:var(--mute);width:100%}
-main{max-width:1400px;margin:0 auto;padding:8px 16px 80px}
-section{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:18px 0;padding:14px}
-section h2{font-size:18px;margin:0 0 12px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.sync.err,.saved.err{color:var(--hold)}
+main{max-width:1600px;margin:0 auto;padding:8px 16px 80px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:18px 0;padding:14px;position:relative}
+section.passed{background:linear-gradient(var(--okbg),var(--okbg)),var(--card);border:2px solid var(--ok)}
+section h2{font-size:18px;margin:0 0 12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 section h2 span{font-size:14px;font-weight:400;color:var(--mute)}
-.row{display:grid;gap:12px;align-items:start}
-.lbl{font-size:13px;color:var(--mute);margin:0 0 6px}
-.fit{margin-top:12px}
-.ex img,.gen img{width:100%;height:auto;display:block;border-radius:8px;background:var(--line)}
-.gens{display:grid;grid-template-columns:repeat(var(--n,1),minmax(0,1fr));gap:12px}
-.gen{display:flex;flex-direction:column;gap:8px}
+.badge{font-style:normal;font-size:13px;font-weight:700;color:#fff;background:var(--ok);border-radius:999px;padding:3px 12px}
+.row{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:20px;align-items:start}
+.sets{display:flex;gap:20px;align-items:flex-start}
+.refs{display:grid;gap:12px}
+.lbl{font-size:13px;color:var(--mute);margin:0 0 6px;font-weight:500}
+.grp{min-width:0}
+.grp>h3{font-size:15px;margin:0 0 8px;padding:4px 10px;border-radius:8px;display:inline-block;background:var(--bg)}
+.grp.r2>h3{background:#4a90e2;color:#fff}
+.gens{display:flex;flex-wrap:wrap;gap:14px}
+.refs img,.gen img{width:100%;height:auto;display:block;border-radius:8px;background:var(--line);cursor:zoom-in}
+.gen{display:flex;flex-direction:column;gap:8px;width:300px;max-width:100%}
 .gen img{outline:4px solid transparent;outline-offset:-4px;transition:outline-color .15s}
 .gen[data-s=ok] img{outline-color:var(--ok)}
 .gen[data-s=fix] img{outline-color:var(--fix)}
 .gen[data-s=hold] img{outline-color:var(--hold)}
+.gen.gone img{opacity:.45}
+.gone-tag{font-size:12px;color:var(--mute)}
+.fixed{background:var(--note);border-left:4px solid var(--fix);border-radius:8px;padding:8px 10px;font-size:14px;white-space:pre-wrap}
+.fixed b{display:block;font-size:12px;color:var(--mute);font-weight:500}
+.fixed.okn{border-left-color:var(--ok)}
 .btns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-button{font:inherit;font-weight:700;font-size:15px;min-height:46px;border-radius:10px;border:2px solid;cursor:pointer;background:transparent}
+button{font:inherit;font-weight:700;font-size:15px;min-height:44px;border-radius:10px;border:2px solid;cursor:pointer;background:transparent}
 button:focus-visible,textarea:focus-visible{outline:3px solid #4a90e2;outline-offset:2px}
 .b-ok{border-color:var(--ok);color:var(--ok)}.b-fix{border-color:var(--fix);color:var(--fix)}.b-hold{border-color:var(--hold);color:var(--hold)}
 .gen[data-s=ok] .b-ok{background:var(--ok);color:#fff}
 .gen[data-s=fix] .b-fix{background:var(--fix);color:#1a1a1a}
 .gen[data-s=hold] .b-hold{background:var(--hold);color:#fff}
-textarea{font:inherit;font-size:16px;width:100%;min-height:72px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+textarea{font:inherit;font-size:16px;width:100%;min-height:64px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
 .saved{font-size:12px;color:var(--mute);min-height:16px}
-.ex img,.gen img{cursor:zoom-in}
-.saved.err,.sync.err{color:var(--hold)}
-.pic{position:relative}
-.pic canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;border-radius:8px}
-.pic.draw canvas{pointer-events:auto;touch-action:none;cursor:crosshair}
-.pic.draw img{cursor:crosshair}
-.tools{margin-top:12px;display:grid;gap:6px}
-.tools button{font-size:14px;min-height:44px}
-.t-pen{border-color:#e02020;color:#e02020}.t-pen[aria-pressed=true]{background:#e02020;color:#fff}
-.t-er{border-color:var(--ink);color:var(--ink)}.t-er[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.t-clr{border-color:var(--mute);color:var(--mute);font-weight:500}
-.hint{font-size:12px;color:var(--mute);margin:0;min-height:0}
 #box{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:9;display:flex;align-items:center;justify-content:center;overflow:auto;cursor:zoom-out}
 #box[hidden]{display:none}
 #box img{max-width:100vw;max-height:100vh;object-fit:contain}
-@media(max-width:700px){main,header{padding-inline:8px}section{padding:10px}.btns button{font-size:14px;min-height:44px}}
+@media(max-width:800px){.row{grid-template-columns:1fr}.refs{grid-template-columns:1fr 1fr}main,header{padding-inline:8px}section{padding:10px}.sets{flex-direction:column}.sets,.grp{width:100%;flex:none!important}.gens{gap:10px}.gen{width:calc(50% - 5px)}}
 @media(prefers-reduced-motion:reduce){.gen img{transition:none}}
 </style>
 </head>
 <body>
 <header>
-<h1>1월 룩북 무드컷 컨펌</h1>
+<h1>1월 룩북 무드컷 컨펌<small>2차</small></h1>
 <div class="sum" id="sum"></div>
 <div class="sync" id="sync" hidden></div>
 </header>
@@ -70,159 +70,1196 @@ textarea{font:inherit;font-size:16px;width:100%;min-height:72px;padding:10px;bor
 <div id="box" hidden><img alt=""></div>
 <script>
 {
-const P = "마스걸 아플리케 후드집업 · 네이비";
 const CUTS = [
- {n:"01", fit:"fit_navy.jpg", ex:"01_ex.png", gens:[["01_mood_5.jpg","최종무드컷_5"]]},
- {n:"02", fit:"fit_navy.jpg", ex:"02_ex.png", gens:[["02_mood_3.jpg","최종무드컷_3"],["02_mood_4.jpg","최종무드컷_4"]]},
- {n:"03", fit:"fit_navy.jpg", ex:"03_ex.png", gens:[["03_mood_3.jpg","최종무드컷_3"]]},
- {n:"04", fit:"fit_navy.jpg", ex:"04_ex.png", gens:[["04_mood_1.jpg","최종무드컷_1"]]},
- {n:"05", fit:"fit_navy.jpg", ex:"05_ex.png", gens:[["05_mood_4.jpg","최종무드컷_4"]]},
- {"n": "06", "p": "마스걸 아플리케 후드집업 · 네이비", "fit": "fit_4138.jpg", "ex": "06_ex.png", "gens": [["06_mood_3.jpg", "최종무드컷_3"]]},
- {"n": "07", "p": "마스걸 아플리케 후드집업 · 네이비", "fit": "fit_4139.jpg", "ex": "07_ex.png", "gens": [["07_mood_3.jpg", "최종무드컷_3"]]},
- {"n": "08", "p": "마스걸 아플리케 후드집업 · 네이비", "fit": "fit_4138.jpg", "ex": "08_ex.png", "gens": [["08_mood_3.jpg", "최종무드컷_3"], ["08_mood_6.jpg", "최종무드컷_6"]]},
- {"n": "09", "p": "마스걸 아플리케 후드집업 · 멜란지그레이", "fit": "fit_4028.jpg", "ex": "09_ex.png", "gens": [["09_mood_4.jpg", "최종무드컷_4"], ["09_mood_5.jpg", "최종무드컷_5"]]},
- {"n": "10", "p": "마스걸 아플리케 후드집업 · 멜란지그레이", "fit": "fit_4028.jpg", "ex": "10_ex.png", "gens": [["10_mood_5.jpg", "최종무드컷_5"]]},
- {"n": "11", "p": "마스걸 아플리케 후드집업 · 멜란지그레이", "fit": "fit_4028.jpg", "ex": "11_ex.png", "gens": [["11_mood_3.jpg", "최종무드컷_3"], ["11_mood_4.jpg", "최종무드컷_4"]]},
- {"n": "12", "p": "마스걸 아플리케 후드집업 · 멜란지그레이", "fit": "fit_4028.jpg", "ex": "12_ex.png", "gens": [["12_mood_3.jpg", "최종무드컷_3"]]},
- {"n": "13", "p": "마스걸 아플리케 후드집업 · 멜란지그레이", "fit": "fit_4028.jpg", "ex": "13_ex.png", "gens": [["13_mood_3.jpg", "최종무드컷_3"]]},
- {"n": "14", "p": "마스걸 아플리케 후드집업 · 멜란지그레이", "fit": "fit_4028.jpg", "ex": "14_ex.png", "gens": [["14_mood_2.jpg", "최종무드컷_2"]]},
- {"n": "15", "p": "마스걸 아플리케 후드집업 · 멜란지그레이", "fit": "fit_4028.jpg", "ex": "15_ex.png", "gens": [["15_mood_3.jpg", "최종무드컷_3"]]},
- {"n": "16", "p": "마스걸 아플리케 후드집업 · 멜란지그레이", "fit": "fit_4028.jpg", "ex": "16_ex.png", "gens": [["16_mood_3.jpg", "최종무드컷_3"]]},
- {"n": "17", "p": "마스걸즈 원숄더 스웻셔츠 · 스카이블루", "fit": "fit_4060.jpg", "ex": "17_ex.png", "gens": [["17_mood_3.jpg", "최종무드컷_3"]]},
- {"n": "18", "p": "마스걸즈 원숄더 스웻셔츠 · 스카이블루", "fit": "fit_4060.jpg", "ex": "18_ex.png", "gens": [["18_mood_1.jpg", "최종무드컷_1"], ["18_mood_2.jpg", "최종무드컷_2"], ["18_mood_3.jpg", "최종무드컷_3"], ["18_mood_5.jpg", "최종무드컷_5"]]},
- {"n": "19", "p": "마스걸즈 원숄더 스웻셔츠 · 스카이블루", "fit": "fit_4060.jpg", "ex": "19_ex.png", "gens": [["19_mood_2.jpg", "최종무드컷_2"], ["19_mood_3.jpg", "최종무드컷_3"]]},
- {"n": "20", "p": "마스걸즈 원숄더 스웻셔츠 · 스카이블루", "fit": "fit_4060.jpg", "ex": "20_ex.png", "gens": [["20_mood_4.jpg", "최종무드컷_4"]]},
- {"n": "21", "p": "마스걸즈 원숄더 스웻셔츠 · 스카이블루", "fit": "fit_4060.jpg", "ex": "21_ex.png", "gens": [["21_mood_2.jpg", "최종무드컷_2"]]},
- {"n": "22", "p": "마스걸즈 후디 · 스카이블루", "fit": "fit_4120.jpg", "ex": "22_ex.png", "gens": [["22_mood_1.jpg", "최종무드컷_1"]]},
- {"n": "23", "p": "마스걸즈 후디 · 스카이블루", "fit": "fit_4120.jpg", "ex": "23_ex.png", "gens": [["23_mood_1.jpg", "최종무드컷_1"], ["23_mood_2.jpg", "최종무드컷_2"]]},
- {"n": "24", "p": "마스걸즈 후디 · 스카이블루", "fit": "fit_4120.jpg", "ex": "24_ex.png", "gens": [["24_mood_2.jpg", "최종무드컷_2"], ["24_mood_5.jpg", "최종무드컷_5"]]},
- {"n": "25", "p": "마스걸즈 후디 · 스카이블루", "fit": "fit_4120.jpg", "ex": "25_ex.png", "gens": [["25_mood_3.jpg", "최종무드컷_3"], ["25_mood_4.jpg", "최종무드컷_4"], ["25_mood_7.jpg", "최종무드컷_7"], ["25_mood_8.jpg", "최종무드컷_8"]]},
- {"n": "26", "p": "마스걸즈 후디 · 차콜", "fit": "fit_4077.jpg", "ex": "26_ex.png", "gens": [["26_mood_2.jpg", "최종무드컷_2"], ["26_mood_3.jpg", "최종무드컷_3"]]},
- {"n": "27", "p": "마스걸즈 후디 · 차콜", "fit": "fit_4077.jpg", "ex": "27_ex.png", "gens": [["27_mood_1.jpg", "최종무드컷_1"]]},
- {"n": "28", "p": "마스걸즈 후디 · 차콜", "fit": "fit_4077.jpg", "ex": "28_ex.png", "gens": [["28_mood_2.jpg", "최종무드컷_2"], ["28_mood_3.jpg", "최종무드컷_3"]]},
- {"n": "29", "p": "마스걸즈 후디 · 차콜", "fit": "fit_4077.jpg", "ex": "29_ex.png", "gens": [["29_mood_1.jpg", "최종무드컷_1"]]},
- {"n": "30", "p": "빈티지 럭비 티셔츠 (국내생산) · 레드", "fit": "fit_4067.jpg", "ex": "30_ex.png", "gens": [["30_mood_6.jpg", "최종무드컷_6"]]},
- {"n": "31", "p": "빈티지 럭비 티셔츠 (국내생산) · 레드", "fit": "fit_4067.jpg", "ex": "31_ex.png", "gens": [["31_mood_3.jpg", "최종무드컷_3"]]},
- {"n": "32", "p": "빈티지 럭비 티셔츠 (국내생산) · 레드", "fit": "fit_4067.jpg", "ex": "32_ex.png", "gens": [["32_mood_5.jpg", "최종무드컷_5"]]},
- {"n": "33", "p": "빈티지 럭비 티셔츠 (중국생산) · 블랙", "fit": "fit_4300.jpg", "ex": "33_ex.png", "gens": [["33_mood_5.jpg", "최종무드컷_5"], ["33_mood_6.jpg", "최종무드컷_6"]]},
- {"n": "34", "p": "빈티지 럭비 티셔츠 (중국생산) · 블랙", "fit": "fit_4300.jpg", "ex": "34_ex.png", "gens": [["34_mood_5.jpg", "최종무드컷_5"]]},
- {"n": "35", "p": "빈티지 럭비 티셔츠 (중국생산) · 블랙", "fit": "fit_4300.jpg", "ex": "35_ex.png", "gens": [["35_mood_3.jpg", "최종무드컷_3"], ["35_mood_4.jpg", "최종무드컷_4"]]},
- {"n": "36", "p": "빈티지 럭비 티셔츠 (중국생산) · 블랙", "fit": "fit_4300.jpg", "ex": "36_ex.png", "gens": [["36_mood_3.jpg", "최종무드컷_3"]]},
- {"n": "37", "p": "빈티지 럭비 티셔츠 (중국생산) · 블랙", "fit": "fit_4301.jpg", "ex": "37_ex.png", "gens": [["37_mood_5.jpg", "최종무드컷_5"]]},
- {"n": "38", "p": "빈티지 럭비 티셔츠 (중국생산) · 핑크", "fit": "fit_4085.jpg", "ex": "38_ex.png", "gens": [["38_mood_3.jpg", "최종무드컷_3"]]},
- {"n": "39", "p": "빈티지 럭비 티셔츠 (중국생산) · 핑크", "fit": "fit_4085.jpg", "ex": "39_ex.png", "gens": [["39_mood_6.jpg", "최종무드컷_6"]]},
- {"n": "40", "p": "빈티지 럭비 티셔츠 (중국생산) · 핑크", "fit": "fit_4085.jpg", "ex": "40_ex.png", "gens": [["40_mood_4.jpg", "최종무드컷_4"]]},
- {"n": "41", "p": "빈티지 럭비 티셔츠 (중국생산) · 핑크", "fit": "fit_4085.jpg", "ex": "41_ex.png", "gens": [["41_mood_4.jpg", "최종무드컷_4"]]},
- {"n": "42", "p": "빈티지 럭비 티셔츠 (중국생산) · 핑크", "fit": "fit_4085.jpg", "ex": "42_ex.png", "gens": [["42_mood_3.jpg", "최종무드컷_3"], ["42_mood_4.jpg", "최종무드컷_4"]]},
- {"n": "43", "p": "실켓 래글런 롱슬리브 · 네이비", "fit": "fit_4321.jpg", "ex": "43_ex.png", "gens": [["43_mood_2.jpg", "최종무드컷_2"]]},
- {"n": "44", "p": "실켓 래글런 롱슬리브 · 네이비", "fit": "fit_4320.jpg", "ex": "44_ex.png", "gens": [["44_mood_2.jpg", "최종무드컷_2"]]},
- {"n": "45", "p": "실켓 래글런 롱슬리브 · 네이비", "fit": "fit_4319.jpg", "ex": "45_ex.png", "gens": [["45_mood_1.jpg", "최종무드컷_1"]]},
- {"n": "46", "p": "실켓 래글런 롱슬리브 · 네이비", "fit": "fit_4319.jpg", "ex": "46_ex.png", "gens": [["46_mood_2.jpg", "최종무드컷_2"]]},
- {"n": "47", "p": "실켓 래글런 롱슬리브 · 블랙", "fit": "fit_4119.jpg", "ex": "47_ex.png", "gens": [["47_mood_3.jpg", "최종무드컷_3"]]},
- {"n": "48", "p": "실켓 래글런 롱슬리브 · 블랙", "fit": "fit_4117.jpg", "ex": "48_ex.png", "gens": [["48_mood_4.jpg", "최종무드컷_4"], ["48_mood_5.jpg", "최종무드컷_5"]]},
- {"n": "49", "p": "실켓 래글런 롱슬리브 · 블랙", "fit": "fit_4117.jpg", "ex": "49_ex.png", "gens": [["49_mood_1.jpg", "최종무드컷_1"], ["49_mood_2.jpg", "최종무드컷_2"]]}
+{
+"n": "01",
+"p": "마스걸 아플리케 후드집업 · 네이비",
+"ex": "01_ex.png",
+"fit": "fit_navy.jpg",
+"passed": false,
+"r1": [
+{
+"f": "01_mood_5.jpg",
+"l": "최종무드컷_5"
+}
+],
+"r2": [
+{
+"f": "01_mood_6.jpg",
+"l": "최종무드컷_6",
+"r2": 1
+}
+]
+},
+{
+"n": "02",
+"p": "마스걸 아플리케 후드집업 · 네이비",
+"ex": "02_ex.png",
+"fit": "fit_navy.jpg",
+"passed": false,
+"r1": [
+{
+"f": "02_mood_3.jpg",
+"l": "최종무드컷_3"
+},
+{
+"f": "02_mood_4.jpg",
+"l": "최종무드컷_4",
+"gone": 1
+}
+],
+"r2": [
+{
+"f": "02_mood_6.jpg",
+"l": "최종무드컷_6",
+"r2": 1
+},
+{
+"f": "02_mood_7.jpg",
+"l": "최종무드컷_7",
+"r2": 1
+}
+]
+},
+{
+"n": "03",
+"p": "마스걸 아플리케 후드집업 · 네이비",
+"ex": "03_ex.png",
+"fit": "fit_navy.jpg",
+"passed": false,
+"r1": [
+{
+"f": "03_mood_3.jpg",
+"l": "최종무드컷_3"
+}
+],
+"r2": [
+{
+"f": "03_mood_6.jpg",
+"l": "최종무드컷_6",
+"r2": 1
+}
+]
+},
+{
+"n": "04",
+"p": "마스걸 아플리케 후드집업 · 네이비",
+"ex": "04_ex.png",
+"fit": "fit_navy.jpg",
+"passed": true,
+"r1": [
+{
+"f": "04_mood_1.jpg",
+"l": "최종무드컷_1"
+}
+],
+"r2": []
+},
+{
+"n": "05",
+"p": "마스걸 아플리케 후드집업 · 네이비",
+"ex": "05_ex.png",
+"fit": "fit_navy.jpg",
+"passed": true,
+"r1": [
+{
+"f": "05_mood_4.jpg",
+"l": "최종무드컷_4"
+}
+],
+"r2": []
+},
+{
+"n": "06",
+"p": "마스걸 아플리케 후드집업 · 네이비",
+"ex": "06_ex.png",
+"fit": "fit_4138.jpg",
+"passed": false,
+"r1": [
+{
+"f": "06_mood_3.jpg",
+"l": "최종무드컷_3"
+}
+],
+"r2": [
+{
+"f": "06_mood_6.jpg",
+"l": "최종무드컷_6",
+"r2": 1
+}
+]
+},
+{
+"n": "07",
+"p": "마스걸 아플리케 후드집업 · 네이비",
+"ex": "07_ex.png",
+"fit": "fit_4139.jpg",
+"passed": false,
+"r1": [
+{
+"f": "07_mood_3.jpg",
+"l": "최종무드컷_3"
+}
+],
+"r2": [
+{
+"f": "07_mood_5.jpg",
+"l": "최종무드컷_5",
+"r2": 1
+},
+{
+"f": "07_mood_6.jpg",
+"l": "최종무드컷_6",
+"r2": 1
+},
+{
+"f": "07_mood_7.jpg",
+"l": "최종무드컷_7",
+"r2": 1
+}
+]
+},
+{
+"n": "08",
+"p": "마스걸 아플리케 후드집업 · 네이비",
+"ex": "08_ex.png",
+"fit": "fit_4138.jpg",
+"passed": false,
+"r1": [
+{
+"f": "08_mood_3.jpg",
+"l": "최종무드컷_3"
+},
+{
+"f": "08_mood_6.jpg",
+"l": "최종무드컷_6"
+}
+],
+"r2": [
+{
+"f": "08_mood_8.jpg",
+"l": "최종무드컷_8",
+"r2": 1
+},
+{
+"f": "08_mood_11.jpg",
+"l": "최종무드컷_11",
+"r2": 1
+},
+{
+"f": "08_mood_14.jpg",
+"l": "최종무드컷_14",
+"r2": 1
+},
+{
+"f": "08_mood_15.jpg",
+"l": "최종무드컷_15",
+"r2": 1
+}
+]
+},
+{
+"n": "09",
+"p": "마스걸 아플리케 후드집업 · 멜란지그레이",
+"ex": "09_ex.png",
+"fit": "fit_4028.jpg",
+"passed": false,
+"r1": [
+{
+"f": "09_mood_4.jpg",
+"l": "최종무드컷_4"
+},
+{
+"f": "09_mood_5.jpg",
+"l": "최종무드컷_5"
+}
+],
+"r2": [
+{
+"f": "09_mood_8.jpg",
+"l": "최종무드컷_8",
+"r2": 1
+}
+]
+},
+{
+"n": "10",
+"p": "마스걸 아플리케 후드집업 · 멜란지그레이",
+"ex": "10_ex.png",
+"fit": "fit_4028.jpg",
+"passed": false,
+"r1": [
+{
+"f": "10_mood_5.jpg",
+"l": "최종무드컷_5"
+}
+],
+"r2": [
+{
+"f": "10_mood_7.jpg",
+"l": "최종무드컷_7",
+"r2": 1
+}
+]
+},
+{
+"n": "11",
+"p": "마스걸 아플리케 후드집업 · 멜란지그레이",
+"ex": "11_ex.png",
+"fit": "fit_4028.jpg",
+"passed": false,
+"r1": [
+{
+"f": "11_mood_3.jpg",
+"l": "최종무드컷_3"
+},
+{
+"f": "11_mood_4.jpg",
+"l": "최종무드컷_4"
+}
+],
+"r2": [
+{
+"f": "11_mood_5.jpg",
+"l": "최종무드컷_5",
+"r2": 1
+},
+{
+"f": "11_mood_6.jpg",
+"l": "최종무드컷_6",
+"r2": 1
+}
+]
+},
+{
+"n": "12",
+"p": "마스걸 아플리케 후드집업 · 멜란지그레이",
+"ex": "12_ex.png",
+"fit": "fit_4028.jpg",
+"passed": false,
+"r1": [
+{
+"f": "12_mood_3.jpg",
+"l": "최종무드컷_3"
+}
+],
+"r2": [
+{
+"f": "12_mood_6.jpg",
+"l": "최종무드컷_6",
+"r2": 1
+}
+]
+},
+{
+"n": "13",
+"p": "마스걸 아플리케 후드집업 · 멜란지그레이",
+"ex": "13_ex.png",
+"fit": "fit_4028.jpg",
+"passed": false,
+"r1": [
+{
+"f": "13_mood_3.jpg",
+"l": "최종무드컷_3"
+}
+],
+"r2": [
+{
+"f": "13_mood_4.jpg",
+"l": "최종무드컷_4",
+"r2": 1
+}
+]
+},
+{
+"n": "14",
+"p": "마스걸 아플리케 후드집업 · 멜란지그레이",
+"ex": "14_ex.png",
+"fit": "fit_4028.jpg",
+"passed": false,
+"r1": [
+{
+"f": "14_mood_2.jpg",
+"l": "최종무드컷_2"
+}
+],
+"r2": [
+{
+"f": "14_mood_4.jpg",
+"l": "최종무드컷_4",
+"r2": 1
+}
+]
+},
+{
+"n": "15",
+"p": "마스걸 아플리케 후드집업 · 멜란지그레이",
+"ex": "15_ex.png",
+"fit": "fit_4028.jpg",
+"passed": false,
+"r1": [
+{
+"f": "15_mood_3.jpg",
+"l": "최종무드컷_3"
+}
+],
+"r2": [
+{
+"f": "15_mood_5.jpg",
+"l": "최종무드컷_5",
+"r2": 1
+},
+{
+"f": "15_mood_6.jpg",
+"l": "최종무드컷_6",
+"r2": 1
+},
+{
+"f": "15_mood_9.jpg",
+"l": "최종무드컷_9",
+"r2": 1
+},
+{
+"f": "15_mood_10.jpg",
+"l": "최종무드컷_10",
+"r2": 1
+},
+{
+"f": "15_mood_11.jpg",
+"l": "최종무드컷_11",
+"r2": 1
+},
+{
+"f": "15_mood_12.jpg",
+"l": "최종무드컷_12",
+"r2": 1
+}
+]
+},
+{
+"n": "16",
+"p": "마스걸 아플리케 후드집업 · 멜란지그레이",
+"ex": "16_ex.png",
+"fit": "fit_4028.jpg",
+"passed": false,
+"r1": [
+{
+"f": "16_mood_3.jpg",
+"l": "최종무드컷_3"
+}
+],
+"r2": [
+{
+"f": "16_mood_8.jpg",
+"l": "최종무드컷_8",
+"r2": 1
+},
+{
+"f": "16_mood_10.jpg",
+"l": "최종무드컷_10",
+"r2": 1
+}
+]
+},
+{
+"n": "17",
+"p": "마스걸즈 원숄더 스웻셔츠 · 스카이블루",
+"ex": "17_ex.png",
+"fit": "fit_4060.jpg",
+"passed": false,
+"r1": [
+{
+"f": "17_mood_3.jpg",
+"l": "최종무드컷_3"
+}
+],
+"r2": [
+{
+"f": "17_mood_10.jpg",
+"l": "최종무드컷_10",
+"r2": 1
+}
+]
+},
+{
+"n": "18",
+"p": "마스걸즈 원숄더 스웻셔츠 · 스카이블루",
+"ex": "18_ex.png",
+"fit": "fit_4060.jpg",
+"passed": true,
+"r1": [
+{
+"f": "18_mood_1.jpg",
+"l": "최종무드컷_1"
+},
+{
+"f": "18_mood_2.jpg",
+"l": "최종무드컷_2"
+},
+{
+"f": "18_mood_3.jpg",
+"l": "최종무드컷_3"
+},
+{
+"f": "18_mood_5.jpg",
+"l": "최종무드컷_5"
+}
+],
+"r2": []
+},
+{
+"n": "19",
+"p": "마스걸즈 원숄더 스웻셔츠 · 스카이블루",
+"ex": "19_ex.png",
+"fit": "fit_4060.jpg",
+"passed": false,
+"r1": [
+{
+"f": "19_mood_2.jpg",
+"l": "최종무드컷_2"
+},
+{
+"f": "19_mood_3.jpg",
+"l": "최종무드컷_3"
+}
+],
+"r2": [
+{
+"f": "19_mood_5.jpg",
+"l": "최종무드컷_5",
+"r2": 1
+}
+]
+},
+{
+"n": "20",
+"p": "마스걸즈 원숄더 스웻셔츠 · 스카이블루",
+"ex": "20_ex.png",
+"fit": "fit_4060.jpg",
+"passed": false,
+"r1": [
+{
+"f": "20_mood_4.jpg",
+"l": "최종무드컷_4"
+}
+],
+"r2": [
+{
+"f": "20_mood_6.jpg",
+"l": "최종무드컷_6",
+"r2": 1
+}
+]
+},
+{
+"n": "21",
+"p": "마스걸즈 원숄더 스웻셔츠 · 스카이블루",
+"ex": "21_ex.png",
+"fit": "fit_4060.jpg",
+"passed": false,
+"r1": [
+{
+"f": "21_mood_2.jpg",
+"l": "최종무드컷_2"
+}
+],
+"r2": [
+{
+"f": "21_mood_21.jpg",
+"l": "최종무드컷_21",
+"r2": 1
+}
+]
+},
+{
+"n": "22",
+"p": "마스걸즈 후디 · 스카이블루",
+"ex": "22_ex.png",
+"fit": "fit_4120.jpg",
+"passed": false,
+"r1": [
+{
+"f": "22_mood_1.jpg",
+"l": "최종무드컷_1"
+}
+],
+"r2": [
+{
+"f": "22_mood_6.jpg",
+"l": "최종무드컷_6",
+"r2": 1
+}
+]
+},
+{
+"n": "23",
+"p": "마스걸즈 후디 · 스카이블루",
+"ex": "23_ex.png",
+"fit": "fit_4120.jpg",
+"passed": false,
+"r1": [
+{
+"f": "23_mood_1.jpg",
+"l": "최종무드컷_1"
+},
+{
+"f": "23_mood_2.jpg",
+"l": "최종무드컷_2"
+}
+],
+"r2": [
+{
+"f": "23_mood_6.jpg",
+"l": "최종무드컷_6",
+"r2": 1
+}
+]
+},
+{
+"n": "24",
+"p": "마스걸즈 후디 · 스카이블루",
+"ex": "24_ex.png",
+"fit": "fit_4120.jpg",
+"passed": false,
+"r1": [
+{
+"f": "24_mood_2.jpg",
+"l": "최종무드컷_2"
+},
+{
+"f": "24_mood_5.jpg",
+"l": "최종무드컷_5",
+"gone": 1
+}
+],
+"r2": [
+{
+"f": "24_mood_10.jpg",
+"l": "최종무드컷_10",
+"r2": 1
+}
+]
+},
+{
+"n": "25",
+"p": "마스걸즈 후디 · 스카이블루",
+"ex": "25_ex.png",
+"fit": "fit_4120.jpg",
+"passed": false,
+"r1": [
+{
+"f": "25_mood_3.jpg",
+"l": "최종무드컷_3"
+},
+{
+"f": "25_mood_4.jpg",
+"l": "최종무드컷_4"
+},
+{
+"f": "25_mood_7.jpg",
+"l": "최종무드컷_7"
+},
+{
+"f": "25_mood_8.jpg",
+"l": "최종무드컷_8"
+}
+],
+"r2": [
+{
+"f": "25_mood_5.jpg",
+"l": "최종무드컷_5",
+"r2": 1
+}
+]
+},
+{
+"n": "26",
+"p": "마스걸즈 후디 · 차콜",
+"ex": "26_ex.png",
+"fit": "fit_4077.jpg",
+"passed": false,
+"r1": [
+{
+"f": "26_mood_2.jpg",
+"l": "최종무드컷_2",
+"gone": 1
+},
+{
+"f": "26_mood_3.jpg",
+"l": "최종무드컷_3"
+}
+],
+"r2": [
+{
+"f": "26_mood_7.jpg",
+"l": "최종무드컷_7",
+"r2": 1
+}
+]
+},
+{
+"n": "27",
+"p": "마스걸즈 후디 · 차콜",
+"ex": "27_ex.png",
+"fit": "fit_4077.jpg",
+"passed": false,
+"r1": [
+{
+"f": "27_mood_1.jpg",
+"l": "최종무드컷_1"
+}
+],
+"r2": [
+{
+"f": "27_mood_5.jpg",
+"l": "최종무드컷_5",
+"r2": 1
+}
+]
+},
+{
+"n": "28",
+"p": "마스걸즈 후디 · 차콜",
+"ex": "28_ex.png",
+"fit": "fit_4077.jpg",
+"passed": false,
+"r1": [
+{
+"f": "28_mood_2.jpg",
+"l": "최종무드컷_2"
+},
+{
+"f": "28_mood_3.jpg",
+"l": "최종무드컷_3"
+}
+],
+"r2": [
+{
+"f": "28_mood_5.jpg",
+"l": "최종무드컷_5",
+"r2": 1
+}
+]
+},
+{
+"n": "29",
+"p": "마스걸즈 후디 · 차콜",
+"ex": "29_ex.png",
+"fit": "fit_4077.jpg",
+"passed": false,
+"r1": [
+{
+"f": "29_mood_1.jpg",
+"l": "최종무드컷_1"
+}
+],
+"r2": [
+{
+"f": "29_mood_4.jpg",
+"l": "최종무드컷_4",
+"r2": 1
+}
+]
+},
+{
+"n": "30",
+"p": "빈티지 럭비 티셔츠 (국내생산) · 레드",
+"ex": "30_ex.png",
+"fit": "fit_4067.jpg",
+"passed": true,
+"r1": [
+{
+"f": "30_mood_6.jpg",
+"l": "최종무드컷_6"
+}
+],
+"r2": []
+},
+{
+"n": "31",
+"p": "빈티지 럭비 티셔츠 (국내생산) · 레드",
+"ex": "31_ex.png",
+"fit": "fit_4067.jpg",
+"passed": false,
+"r1": [
+{
+"f": "31_mood_3.jpg",
+"l": "최종무드컷_3"
+}
+],
+"r2": [
+{
+"f": "31_mood_5.jpg",
+"l": "최종무드컷_5",
+"r2": 1
+}
+]
+},
+{
+"n": "32",
+"p": "빈티지 럭비 티셔츠 (국내생산) · 레드",
+"ex": "32_ex.png",
+"fit": "fit_4067.jpg",
+"passed": true,
+"r1": [
+{
+"f": "32_mood_5.jpg",
+"l": "최종무드컷_5"
+}
+],
+"r2": []
+},
+{
+"n": "33",
+"p": "빈티지 럭비 티셔츠 (중국생산) · 블랙",
+"ex": "33_ex.png",
+"fit": "fit_4300.jpg",
+"passed": true,
+"r1": [
+{
+"f": "33_mood_5.jpg",
+"l": "최종무드컷_5"
+},
+{
+"f": "33_mood_6.jpg",
+"l": "최종무드컷_6"
+}
+],
+"r2": []
+},
+{
+"n": "34",
+"p": "빈티지 럭비 티셔츠 (중국생산) · 블랙",
+"ex": "34_ex.png",
+"fit": "fit_4300.jpg",
+"passed": true,
+"r1": [
+{
+"f": "34_mood_5.jpg",
+"l": "최종무드컷_5"
+}
+],
+"r2": []
+},
+{
+"n": "35",
+"p": "빈티지 럭비 티셔츠 (중국생산) · 블랙",
+"ex": "35_ex.png",
+"fit": "fit_4300.jpg",
+"passed": false,
+"r1": [
+{
+"f": "35_mood_3.jpg",
+"l": "최종무드컷_3"
+},
+{
+"f": "35_mood_4.jpg",
+"l": "최종무드컷_4"
+}
+],
+"r2": [
+{
+"f": "35_mood_7.jpg",
+"l": "최종무드컷_7",
+"r2": 1
+}
+]
+},
+{
+"n": "36",
+"p": "빈티지 럭비 티셔츠 (중국생산) · 블랙",
+"ex": "36_ex.png",
+"fit": "fit_4300.jpg",
+"passed": false,
+"r1": [
+{
+"f": "36_mood_3.jpg",
+"l": "최종무드컷_3"
+}
+],
+"r2": [
+{
+"f": "36_mood_8.jpg",
+"l": "최종무드컷_8",
+"r2": 1
+}
+]
+},
+{
+"n": "37",
+"p": "빈티지 럭비 티셔츠 (중국생산) · 블랙",
+"ex": "37_ex.png",
+"fit": "fit_4301.jpg",
+"passed": true,
+"r1": [
+{
+"f": "37_mood_5.jpg",
+"l": "최종무드컷_5"
+}
+],
+"r2": []
+},
+{
+"n": "38",
+"p": "빈티지 럭비 티셔츠 (중국생산) · 핑크",
+"ex": "38_ex.png",
+"fit": "fit_4085.jpg",
+"passed": true,
+"r1": [
+{
+"f": "38_mood_3.jpg",
+"l": "최종무드컷_3"
+}
+],
+"r2": []
+},
+{
+"n": "39",
+"p": "빈티지 럭비 티셔츠 (중국생산) · 핑크",
+"ex": "39_ex.png",
+"fit": "fit_4085.jpg",
+"passed": false,
+"r1": [
+{
+"f": "39_mood_6.jpg",
+"l": "최종무드컷_6"
+}
+],
+"r2": [
+{
+"f": "39_mood_8.jpg",
+"l": "최종무드컷_8",
+"r2": 1
+}
+]
+},
+{
+"n": "40",
+"p": "빈티지 럭비 티셔츠 (중국생산) · 핑크",
+"ex": "40_ex.png",
+"fit": "fit_4085.jpg",
+"passed": true,
+"r1": [
+{
+"f": "40_mood_4.jpg",
+"l": "최종무드컷_4"
+}
+],
+"r2": []
+},
+{
+"n": "41",
+"p": "빈티지 럭비 티셔츠 (중국생산) · 핑크",
+"ex": "41_ex.png",
+"fit": "fit_4085.jpg",
+"passed": false,
+"r1": [
+{
+"f": "41_mood_4.jpg",
+"l": "최종무드컷_4"
+}
+],
+"r2": [
+{
+"f": "41_mood_5.jpg",
+"l": "최종무드컷_5",
+"r2": 1
+},
+{
+"f": "41_mood_6.jpg",
+"l": "최종무드컷_6",
+"r2": 1
+}
+]
+},
+{
+"n": "42",
+"p": "빈티지 럭비 티셔츠 (중국생산) · 핑크",
+"ex": "42_ex.png",
+"fit": "fit_4085.jpg",
+"passed": false,
+"r1": [
+{
+"f": "42_mood_3.jpg",
+"l": "최종무드컷_3"
+},
+{
+"f": "42_mood_4.jpg",
+"l": "최종무드컷_4"
+}
+],
+"r2": [
+{
+"f": "42_mood_7.jpg",
+"l": "최종무드컷_7",
+"r2": 1
+}
+]
+},
+{
+"n": "43",
+"p": "실켓 래글런 롱슬리브 · 네이비",
+"ex": "43_ex.png",
+"fit": "fit_4321.jpg",
+"passed": false,
+"r1": [
+{
+"f": "43_mood_2.jpg",
+"l": "최종무드컷_2"
+}
+],
+"r2": [
+{
+"f": "43_mood_3.jpg",
+"l": "최종무드컷_3",
+"r2": 1
+}
+]
+},
+{
+"n": "44",
+"p": "실켓 래글런 롱슬리브 · 네이비",
+"ex": "44_ex.png",
+"fit": "fit_4320.jpg",
+"passed": false,
+"r1": [
+{
+"f": "44_mood_2.jpg",
+"l": "최종무드컷_2"
+}
+],
+"r2": [
+{
+"f": "44_mood_4.jpg",
+"l": "최종무드컷_4",
+"r2": 1
+}
+]
+},
+{
+"n": "45",
+"p": "실켓 래글런 롱슬리브 · 네이비",
+"ex": "45_ex.png",
+"fit": "fit_4319.jpg",
+"passed": false,
+"r1": [
+{
+"f": "45_mood_1.jpg",
+"l": "최종무드컷_1"
+}
+],
+"r2": [
+{
+"f": "45_mood_2.jpg",
+"l": "최종무드컷_2",
+"r2": 1
+}
+]
+},
+{
+"n": "46",
+"p": "실켓 래글런 롱슬리브 · 네이비",
+"ex": "46_ex.png",
+"fit": "fit_4319.jpg",
+"passed": true,
+"r1": [
+{
+"f": "46_mood_2.jpg",
+"l": "최종무드컷_2"
+}
+],
+"r2": []
+},
+{
+"n": "47",
+"p": "실켓 래글런 롱슬리브 · 블랙",
+"ex": "47_ex.png",
+"fit": "fit_4119.jpg",
+"passed": true,
+"r1": [
+{
+"f": "47_mood_3.jpg",
+"l": "최종무드컷_3"
+}
+],
+"r2": []
+},
+{
+"n": "48",
+"p": "실켓 래글런 롱슬리브 · 블랙",
+"ex": "48_ex.png",
+"fit": "fit_4117.jpg",
+"passed": false,
+"r1": [
+{
+"f": "48_mood_4.jpg",
+"l": "최종무드컷_4"
+},
+{
+"f": "48_mood_5.jpg",
+"l": "최종무드컷_5"
+}
+],
+"r2": [
+{
+"f": "48_mood_7.jpg",
+"l": "최종무드컷_7",
+"r2": 1
+},
+{
+"f": "48_mood_9.jpg",
+"l": "최종무드컷_9",
+"r2": 1
+}
+]
+},
+{
+"n": "49",
+"p": "실켓 래글런 롱슬리브 · 블랙",
+"ex": "49_ex.png",
+"fit": "fit_4117.jpg",
+"passed": false,
+"r1": [
+{
+"f": "49_mood_1.jpg",
+"l": "최종무드컷_1"
+},
+{
+"f": "49_mood_2.jpg",
+"l": "최종무드컷_2"
+}
+],
+"r2": [
+{
+"f": "49_mood_3.jpg",
+"l": "최종무드컷_3",
+"r2": 1
+},
+{
+"f": "49_mood_4.jpg",
+"l": "최종무드컷_4",
+"r2": 1
+}
+]
+}
 ];
 const IMGV = {"01_mood_5.jpg": 3, "03_mood_3.jpg": 2};
+const API = "https://script.google.com/macros/s/AKfycbzwPMgJHCCfs6ca9J6gLcrhaulzQAsgLM2bSrLj3gkWMEBByNWBbZx6zylDjvVUvMnR/exec";
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const keyOf = f => f.replace(/\.[^.]+$/, "");
-const state = {};
+const stem = f => f.replace(/\.[^.]+$/, "");
+// 2차 기록 키: NN_r2_<파일 이름에서 NN_ 뺀 부분>  (어제 기록 키와 겹치지 않음)
+const keyOf = f => { const s = stem(f); return s.slice(0,2) + "_r2_" + s.slice(3); };
+const src = f => `img/${f}${IMGV[f] ? "?v=" + IMGV[f] : ""}`;
+const META = {};
+CUTS.forEach(c => [...c.r1, ...c.r2].forEach(g => { if (!g.gone) META[keyOf(g.f)] = {cut:c.n, label:(g.r2 ? "2차 " : "1차 ") + g.l}; }));
+
+function genHTML(c, g){
+ const k = keyOf(g.f);
+ // 1차 수정사항: 어제 기록(키 NN_mood_K)을 읽어서 고정 글로만 보여줌. 이 페이지는 그 키에 절대 쓰지 않음.
+ const fixed = g.r2 ? "" : `<div class="fixed" data-old="${stem(g.f)}" hidden></div>`;
+ const tag = g.gone ? ` <span class="gone-tag">· 최종검토에서 뺀 컷</span>` : (g.edited ? ` <span class="gone-tag">· 최종검토에서 수정됨</span>` : "");
+ if (g.gone) return `
+  <div class="gen gone"><p class="lbl">${esc(g.l)}${tag}</p>
+   <img src="${src(g.f)}" alt="${c.n} ${esc(g.l)}" loading="lazy" decoding="async">${fixed}</div>`;
+ return `
+  <div class="gen" id="g-${k}" data-k="${k}">
+   <p class="lbl">${esc(g.l)}${tag}</p>
+   <img src="${src(g.f)}" alt="${c.n} ${esc(g.l)}" loading="lazy" decoding="async">
+   ${fixed}
+   <div class="btns">
+    <button class="b-ok" data-v="ok" type="button">통과</button>
+    <button class="b-fix" data-v="fix" type="button">수정</button>
+    <button class="b-hold" data-v="hold" type="button">보류</button>
+   </div>
+   <textarea placeholder="추가 수정사항 입력"></textarea>
+   <div class="saved"></div>
+  </div>`;
+}
+function fillFixed(rows){
+ const old = {};
+ (rows || []).forEach(r => { if (/^\d{2}_mood_\d+$/.test(r.key)) old[r.key] = r; });
+ document.querySelectorAll(".fixed[data-old]").forEach(el => {
+  const r = old[el.dataset.old], sec = el.closest("section");
+  const note = (r?.note || "").trim(), st = (r?.status || "").trim();
+  if (note || st) { el.className = "fixed"; el.innerHTML = `<b>1차 수정사항${st ? " · " + esc(st) : ""}</b>${esc(note)}`; el.hidden = false; }
+  else if (sec.classList.contains("passed")) { el.className = "fixed okn"; el.innerHTML = `<b>1차</b>처음부터 통과`; el.hidden = false; }
+  else el.hidden = true;
+ });
+}
 const list = document.getElementById("list");
 list.innerHTML = CUTS.map(c => `
-<section id="cut-${c.n}">
- <h2>${c.n}<span>${esc(c.p || P)}</span></h2>
- <div class="row" style="--n:${Math.min(c.gens.length, 2)};grid-template-columns:minmax(0,1fr) minmax(0,${c.gens.length > 1 ? 3 : 2}fr)">
-  <div class="ex"><p class="lbl">예시컷</p><img src="img/${c.ex}" alt="${c.n} 예시컷" loading="lazy" decoding="async">
-   <div class="fit"><p class="lbl">실착용컷</p><img src="img/${c.fit}" alt="${c.n} 실착용컷" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></div>
-   <div class="tools">
-    <button class="t-pen" data-tool="pen" aria-pressed="false" type="button">빨간펜</button>
-    <button class="t-er" data-tool="er" aria-pressed="false" type="button">지우개</button>
-    ${c.gens.map(([f,l]) => `<button class="t-clr" data-clear="${keyOf(f)}" type="button">${c.gens.length > 1 ? l.replace("최종", "") + " " : ""}전체 지우기</button>`).join("")}
-    <p class="hint"></p>
-   </div></div>
-  <div class="gens">${c.gens.map(([f,l]) => `
-   <div class="gen" id="g-${keyOf(f)}" data-k="${keyOf(f)}">
-    <p class="lbl">${l}</p>
-    <div class="pic"><img src="img/${f}?v=${IMGV[f] || 1}" alt="${c.n} ${l}" loading="lazy" decoding="async"><canvas aria-label="${c.n} ${l} 표시"></canvas></div>
-    <div class="btns">
-     <button class="b-ok" data-v="ok" type="button">통과</button>
-     <button class="b-fix" data-v="fix" type="button">수정</button>
-     <button class="b-hold" data-v="hold" type="button">보류</button>
-    </div>
-    <textarea id="note-${keyOf(f)}" placeholder="수정사항 입력"></textarea>
-    <div class="saved"></div>
-   </div>`).join("")}
+<section id="cut-${c.n}" class="${c.passed ? "passed" : ""}">
+ <h2>${c.n}<span>${esc(c.p)}</span>${c.passed ? `<em class="badge">처음부터 통과</em>` : ""}</h2>
+ <div class="row">
+  <div class="refs">
+   <div><p class="lbl">예시컷</p><img src="${src(c.ex)}" alt="${c.n} 예시컷" loading="lazy" decoding="async"></div>
+   ${c.fit ? `<div><p class="lbl">실착용컷</p><img src="${src(c.fit)}" alt="${c.n} 실착용컷" loading="lazy" decoding="async"></div>` : ""}
+  </div>
+  <div class="sets">
+   <div class="grp r1" style="flex:${c.r2.length ? `0 1 ${Math.min(c.r1.length, 2) * 314}px` : "1 1 auto"}"><h3>1차 생성</h3><div class="gens">${c.r1.map(g => genHTML(c, g)).join("")}</div></div>
+   ${c.r2.length ? `<div class="grp r2" style="flex:1 1 314px"><h3>2차 피드백 수정</h3><div class="gens">${c.r2.map(g => genHTML(c, g)).join("")}</div></div>` : ""}
   </div>
  </div>
 </section>`).join("");
 
-const LS = "mood-confirm-v2";
-["mood-confirm-v1","mood-confirm-v1-pending","mood-confirm-v1-marks"].forEach(k => { try { localStorage.removeItem(k); } catch(e) {} });
+const state = {};
+const LS = "mood-confirm-r2";
 try { Object.assign(state, JSON.parse(localStorage.getItem(LS) || "{}")); } catch(e) {}
 const saveLocal = () => { try { localStorage.setItem(LS, JSON.stringify(state)); } catch(e) {} };
-
+const NAME = {ok:"통과",fix:"수정",hold:"보류"};
+const CODE = {"통과":"ok","수정":"fix","보류":"hold"};
 function paint(k){
- const el = document.getElementById("g-"+k); if(!el) return;
+ const el = document.getElementById("g-"+k); if (!el) return;
  const s = state[k] || {};
  el.dataset.s = s.status || "";
  const ta = el.querySelector("textarea");
  if (document.activeElement !== ta && ta.value !== (s.note || "")) ta.value = s.note || "";
 }
 function summary(){
- const all = CUTS.flatMap(c => c.gens.map(g => keyOf(g[0])));
- const cnt = {ok:0,fix:0,hold:0};
+ const all = Object.keys(META), cnt = {ok:0,fix:0,hold:0};
  all.forEach(k => { const s = state[k]?.status; if (s in cnt) cnt[s]++; });
- const left = all.length - cnt.ok - cnt.fix - cnt.hold;
  document.getElementById("sum").innerHTML =
   `<span class="pill" style="border-color:var(--ok)">통과<b>${cnt.ok}</b></span>`+
   `<span class="pill" style="border-color:var(--fix)">수정<b>${cnt.fix}</b></span>`+
   `<span class="pill" style="border-color:var(--hold)">보류<b>${cnt.hold}</b></span>`+
-  `<span class="pill">남음<b>${left}</b></span>`;
+  `<span class="pill">남음<b>${all.length - cnt.ok - cnt.fix - cnt.hold}</b></span>`;
 }
-const API = "https://script.google.com/macros/s/AKfycbzwPMgJHCCfs6ca9J6gLcrhaulzQAsgLM2bSrLj3gkWMEBByNWBbZx6zylDjvVUvMnR/exec";
-const NAME = {ok:"통과",fix:"수정",hold:"보류"};
-const CODE = {"통과":"ok","수정":"fix","보류":"hold"};
-const META = {};
-CUTS.forEach(c => c.gens.forEach(([f,l]) => META[keyOf(f)] = {cut:c.n, label:l}));
 const syncEl = document.getElementById("sync");
 const setSync = (t, err) => { syncEl.textContent = t; syncEl.classList.toggle("err", !!err); syncEl.hidden = !err; };
-const msgOf = k => document.querySelector(`#g-${k} .saved`);
-function setMsg(k, t, err){ const m = msgOf(k); if (m) { m.textContent = t; m.classList.toggle("err", !!err); } }
+function setMsg(k, t, err){ const m = document.querySelector(`#g-${k} .saved`); if (m) { m.textContent = t; m.classList.toggle("err", !!err); } }
 
 let pending;
 try { pending = new Set(JSON.parse(localStorage.getItem(LS + "-pending") || "[]")); } catch(e) { pending = new Set(); }
 const savePending = () => { try { localStorage.setItem(LS + "-pending", JSON.stringify([...pending])); } catch(e) {} };
 let busy = false, retryT = null;
+const PREVIEW = location.protocol === "file:" || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 async function flush(){
- if (!API || busy || !pending.size) return;
+ if (PREVIEW || busy || !pending.size) return;
  busy = true;
  for (const k of [...pending]) {
-  const mb = baseOf(k), base = mb ? mb[0] : k;
-  let body, sent, now;
-  if (mb) {
-   const r = MARKROW[k]; if (!r) { pending.delete(k); savePending(); continue; }
-   sent = r.ver; now = () => MARKROW[k]?.ver;
-   body = {key:k, cut:META[base].cut, label:META[base].label + " 표시", status:"", note:r.note, updated:sent};
-  } else {
-   const s = state[k] || {};
-   sent = s.updated; now = () => (state[k]||{}).updated;
-   body = {key:k, cut:META[k]?.cut, label:META[k]?.label, status:NAME[s.status]||"", note:s.note||"", updated:sent};
-  }
-  setMsg(base, "저장 중…");
+  if (!META[k]) { pending.delete(k); savePending(); continue; }
+  const s = state[k] || {}, sent = s.updated;
+  setMsg(k, "저장 중…");
   try {
-   const r = await fetch(API, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body: JSON.stringify(body)});
+   const r = await fetch(API, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"},
+    body: JSON.stringify({key:k, cut:META[k].cut, label:META[k].label, status:NAME[s.status]||"", note:s.note||"", updated:sent})});
    const j = await r.json();
    if (!j.ok) throw new Error(j.error || "fail");
-   if (now() === sent) { pending.delete(k); savePending(); if (![...pending].some(p => p === base || p.startsWith(base + "_m"))) setMsg(base, "저장됨"); }
+   if ((state[k]||{}).updated === sent) { pending.delete(k); savePending(); setMsg(k, "저장됨"); }
   } catch(e) {
-   setMsg(base, "저장 안 됨, 다시 시도할게", true);
+   setMsg(k, "저장 안 됨, 다시 시도할게", true);
    busy = false; clearTimeout(retryT); retryT = setTimeout(flush, 5000); return;
   }
  }
  busy = false;
  if (pending.size) flush();
 }
+function touch(k){
+ if (PREVIEW) { state[k] = {...(state[k]||{}), updated: new Date().toISOString()}; summary(); setMsg(k, "미리보기: 저장 안 함"); return; }
+ state[k] = {...(state[k]||{}), updated: new Date().toISOString()};
+ saveLocal(); summary(); pending.add(k); savePending(); flush();
+}
 async function load(){
- if (!API) { setSync("저장 주소 연결 전이라 지금은 이 기기에만 남아."); return; }
  setSync("불러오는 중…");
  try {
   const r = await fetch(API + "?t=" + Date.now());
@@ -235,162 +1272,33 @@ async function load(){
    const row = byKey[k];
    state[k] = row ? {status: CODE[row.status] || "", note: row.note || "", updated: row.updated} : {};
   });
+  fillFixed(j.rows);
   saveLocal(); Object.keys(state).forEach(paint); summary();
-  applyMarkRows(j.rows);
-  setSync("");
-  flush();
+  setSync(PREVIEW ? "미리보기라 여기서 누른 건 시트에 저장 안 돼." : "", PREVIEW); flush();
  } catch(e) { setSync("기록을 못 불러왔어. 새로고침해줘.", true); }
 }
 const timers = {};
-function save(k){
- state[k] = {...(state[k]||{}), updated: new Date().toISOString()};
- saveLocal(); summary();
- pending.add(k); savePending();
- if (API) flush(); else setMsg(k, "이 기기에만 저장됨");
-}
 list.addEventListener("click", e => {
- const tb = e.target.closest("[data-tool]");
- if (tb) { setTool(tb.closest("section").id.slice(4), tb.dataset.tool); return; }
- const cb = e.target.closest("[data-clear]");
- if (cb) { const k = cb.dataset.clear; if ((MARKS[k]||[]).length) { MARKS[k] = []; redraw(k); saveMarks(k); } return; }
- const im = e.target.closest(".ex img,.gen img");
+ const im = e.target.closest(".refs img,.gen img");
  if (im) { openBox(im); return; }
- const b = e.target.closest("button[data-v]"); if(!b) return;
- const g = b.closest(".gen"), k = g.dataset.k;
- const cur = state[k]?.status;
- state[k] = {...(state[k]||{}), status: cur === b.dataset.v ? "" : b.dataset.v};
- paint(k); save(k);
+ const b = e.target.closest("button[data-v]"); if (!b) return;
+ const k = b.closest(".gen").dataset.k;
+ state[k] = {...(state[k]||{}), status: state[k]?.status === b.dataset.v ? "" : b.dataset.v};
+ paint(k); touch(k);
 });
 list.addEventListener("input", e => {
  if (e.target.tagName !== "TEXTAREA") return;
- const g = e.target.closest(".gen"), k = g.dataset.k;
+ const k = e.target.closest(".gen").dataset.k;
  state[k] = {...(state[k]||{}), note: e.target.value};
- clearTimeout(timers[k]);
- setMsg(k, "입력 중…");
- timers[k] = setTimeout(() => save(k), 700);
+ clearTimeout(timers[k]); setMsg(k, "");
+ timers[k] = setTimeout(() => touch(k), 700);
 });
 const box = document.getElementById("box"), boxImg = box.querySelector("img");
 function openBox(im){ boxImg.src = im.src; boxImg.alt = im.alt; box.hidden = false; document.body.style.overflow = "hidden"; }
 function closeBox(){ box.hidden = true; boxImg.src = ""; document.body.style.overflow = ""; }
 box.addEventListener("click", closeBox);
 addEventListener("keydown", e => { if (e.key === "Escape" && !box.hidden) closeBox(); });
-// ---- 빨간펜 표시 ----
-const MK = LS + "-marks";
-let MARKS = {}, MARKN = {}, MARKROW = {};
-try { const m = JSON.parse(localStorage.getItem(MK) || "{}"); MARKS = m.marks || {}; MARKN = m.n || {}; MARKROW = m.rows || {}; } catch(e) {}
-const saveMarksLocal = () => { try { localStorage.setItem(MK, JSON.stringify({marks:MARKS, n:MARKN, rows:MARKROW})); } catch(e) {} };
-const baseOf = key => { const m = /^(.+)_m(\d+)$/.exec(key); return m && META[m[1]] ? [m[1], +m[2]] : null; };
-function enc(strokes, step){
- const out = strokes.map(s => {
-  const kept = [];
-  s.forEach((p, i) => { const l = kept[kept.length-1]; if (!l || i === s.length-1 || Math.hypot(p[0]-l[0], p[1]-l[1]) >= step) kept.push(p); });
-  return kept.map(p => Math.round(p[0]*999) + "," + Math.round(p[1]*999)).join(" ");
- }).join(";");
- return out;
-}
-function dec(str){
- if (!str) return [];
- return str.split(";").map(s => s.trim()).filter(Boolean).map(s => s.split(" ").map(p => { const [x,y] = p.split(",").map(Number); return [x/999, y/999]; }).filter(p => isFinite(p[0]) && isFinite(p[1])));
-}
-const CH = 1900, MAXCH = 20;
-function saveMarks(k){
- const strokes = MARKS[k] || [];
- let step = 0.003, s = enc(strokes, step);
- while (s.length > CH * MAXCH && step < 0.2) { step *= 1.5; s = enc(strokes, step); }
- const parts = [];
- for (let i = 0; i < s.length; i += CH) parts.push(s.slice(i, i + CH));
- const old = MARKN[k] || 0, ver = new Date().toISOString();
- for (let i = 0; i < Math.max(parts.length, old); i++) {
-  const key = `${k}_m${i}`;
-  MARKROW[key] = {note: i < parts.length ? "M" + parts[i] : "", ver};
-  pending.add(key);
- }
- MARKN[k] = parts.length;
- saveMarksLocal(); savePending();
- if (API) flush(); else setMsg(k, "이 기기에만 저장됨");
-}
-function applyMarkRows(rows){
- const got = {};
- rows.forEach(row => {
-  const b = baseOf(row.key); if (!b) return;
-  (got[b[0]] ||= [])[b[1]] = row.note || "";
- });
- Object.keys(META).forEach(k => {
-  if ([...pending].some(p => p.startsWith(k + "_m"))) return;
-  const arr = got[k] || [];
-  let n = 0; arr.forEach((v, i) => { if (v) n = i + 1; });
-  MARKS[k] = dec(arr.slice(0, n).map(v => (v || "").replace(/^M/, "")).join(""));
-  MARKN[k] = n;
- });
- saveMarksLocal();
- Object.keys(META).forEach(redraw);
-}
-const TOOL = {};
-const canvasOf = k => document.querySelector(`#g-${k} canvas`);
-function redraw(k){
- const cv = canvasOf(k); if (!cv) return;
- const w = cv.clientWidth, h = cv.clientHeight, d = devicePixelRatio || 1;
- if (!w || !h) return;
- if (cv.width !== Math.round(w*d) || cv.height !== Math.round(h*d)) { cv.width = Math.round(w*d); cv.height = Math.round(h*d); }
- const c = cv.getContext("2d");
- c.clearRect(0, 0, cv.width, cv.height);
- c.strokeStyle = "#ff1a1a"; c.lineCap = c.lineJoin = "round"; c.lineWidth = Math.max(3, w * 0.008) * d;
- (MARKS[k] || []).concat(cur && cur.k === k ? [cur.pts] : []).forEach(s => {
-  c.beginPath();
-  s.forEach((p, i) => { const x = p[0]*cv.width, y = p[1]*cv.height; i ? c.lineTo(x, y) : c.moveTo(x, y); });
-  if (s.length === 1) c.lineTo(s[0][0]*cv.width + 0.1, s[0][1]*cv.height);
-  c.stroke();
- });
-}
-let cur = null, erased = false;
-const pt = (cv, e) => { const r = cv.getBoundingClientRect(); return [Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)), Math.min(1, Math.max(0, (e.clientY - r.top) / r.height))]; };
-function segDist(p, a, b, w, h){
- const ax = a[0]*w, ay = a[1]*h, bx = b[0]*w, by = b[1]*h, px = p[0]*w, py = p[1]*h;
- const dx = bx-ax, dy = by-ay, L = dx*dx + dy*dy;
- const t = L ? Math.max(0, Math.min(1, ((px-ax)*dx + (py-ay)*dy) / L)) : 0;
- return Math.hypot(px - (ax + t*dx), py - (ay + t*dy));
-}
-function eraseAt(k, cv, p){
- const w = cv.clientWidth, h = cv.clientHeight, lim = Math.max(14, w * 0.03);
- const before = (MARKS[k] || []).length;
- MARKS[k] = (MARKS[k] || []).filter(s => !s.some((q, i) => segDist(p, q, s[i+1] || q, w, h) < lim));
- if (MARKS[k].length !== before) { erased = true; redraw(k); }
-}
-list.addEventListener("pointerdown", e => {
- const cv = e.target.closest("canvas"); if (!cv) return;
- const g = cv.closest(".gen"), k = g.dataset.k, mode = TOOL[META[k].cut]; if (!mode) return;
- e.preventDefault(); cv.setPointerCapture(e.pointerId);
- if (mode === "pen") { cur = {k, id: e.pointerId, pts: [pt(cv, e)]}; redraw(k); }
- else { erased = false; cur = {k, id: e.pointerId, er: true, pts: []}; eraseAt(k, cv, pt(cv, e)); }
-});
-list.addEventListener("pointermove", e => {
- if (!cur || e.pointerId !== cur.id) return;
- const cv = canvasOf(cur.k);
- if (cur.er) eraseAt(cur.k, cv, pt(cv, e));
- else { (e.getCoalescedEvents ? e.getCoalescedEvents() : [e]).forEach(ev => cur.pts.push(pt(cv, ev))); redraw(cur.k); }
-});
-function endStroke(e){
- if (!cur || e.pointerId !== cur.id) return;
- const {k, er, pts} = cur; cur = null;
- if (er) { if (erased) saveMarks(k); return; }
- (MARKS[k] ||= []).push(pts); redraw(k); saveMarks(k);
-}
-list.addEventListener("pointerup", endStroke);
-list.addEventListener("pointercancel", endStroke);
-function setTool(n, mode){
- TOOL[n] = TOOL[n] === mode ? null : mode;
- const sec = document.getElementById("cut-" + n);
- sec.querySelectorAll("[data-tool]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.tool === TOOL[n])));
- sec.querySelectorAll(".pic").forEach(p => p.classList.toggle("draw", !!TOOL[n]));
- sec.querySelector(".hint").textContent = TOOL[n] === "pen" ? "무드컷 위에 그려. 다 그리면 빨간펜을 다시 눌러 꺼." : TOOL[n] === "er" ? "지울 선을 무드컷 위에서 눌러." : "";
-}
-const ro = new ResizeObserver(es => es.forEach(en => redraw(en.target.closest(".gen").dataset.k)));
-document.querySelectorAll(".pic").forEach(p => { ro.observe(p); p.querySelector("img").addEventListener("load", () => redraw(p.closest(".gen").dataset.k)); });
-Object.keys(META).forEach(redraw);
-
 Object.keys(state).forEach(paint); summary(); load();
-
-
 }
 </script>
 </body>
