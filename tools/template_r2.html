@@ -160,7 +160,7 @@ let pending;
 try { pending = new Set(JSON.parse(localStorage.getItem(LS + "-pending") || "[]")); } catch(e) { pending = new Set(); }
 const savePending = () => { try { localStorage.setItem(LS + "-pending", JSON.stringify([...pending])); } catch(e) {} };
 let busy = false, retryT = null;
-const PREVIEW = location.protocol === "file:";
+const PREVIEW = location.protocol === "file:" || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 async function flush(){
  if (PREVIEW || busy || !pending.size) return;
  busy = true;
