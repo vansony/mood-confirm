@@ -13,6 +13,7 @@ from datetime import datetime, timezone
 
 folder, repo, tpl = sys.argv[1], sys.argv[2], sys.argv[3]
 img = os.path.join(repo, "img")
+TODAY = "2026-12-21T15:00:00Z"  # 12-22 00:00 한국시간. 이 전에 저장된 파일은 2차로 안 봄(바이트만 다른 같은 그림 포함)
 PASSED = {"04", "05", "18", "30", "32", "33", "34", "37", "38", "40", "46", "47"}
 P0 = "마스걸 아플리케 후드집업 · 네이비"
 nfc = lambda s: unicodedata.normalize("NFC", s)
@@ -51,14 +52,16 @@ for name in os.listdir(folder):
 report, out = [], []
 for c in cuts:
     n = c["n"]; files = sorted(fol.get(n, []), key=lambda x: x["k"])
+    new = [x for x in files if x["h"] not in yhash and x["mt"] >= TODAY]
     present = {x["h"] for x in files}
-    ks = {x["k"] for x in files}
+    oldk = {x["k"] for x in files if x not in new}
+    ks = {x["k"] for x in new}
     r1, r2 = [], []
     for f, l in c["y"]:
         h = sha(os.path.join(img, f)); k = int(re.search(r"_(\d+)\.", f).group(1))
         e = {"f": f, "l": l}
-        if h in present:
-            report.append([n, "1차", l, f, "폴더에 그대로 있음"])
+        if h in present or k in oldk:
+            report.append([n, "1차", l, f, "폴더에 그대로 있음" if h in present else "폴더에 있음(바이트만 다름, 12-21 이전 파일)"])
         elif k in ks:
             e["edited"] = 1; report.append([n, "1차", l, f, "같은 번호 파일이 바뀜 → 새 파일은 2차"])
         else:
@@ -67,6 +70,8 @@ for c in cuts:
     for x in files:
         if x["h"] in yhash:
             continue
+        if x not in new:
+            report.append([n, "참고", x["name"], "", f"어제 페이지와 바이트만 다르고 12-21 이전 파일 → 1차로 봄 ({x['mt']})"]); continue
         base = f"{n}_mood_{x['k']}"
         dst = base + ".jpg"
         while os.path.exists(os.path.join(img, dst)) and sha(os.path.join(img, dst)) != x["h"]:
