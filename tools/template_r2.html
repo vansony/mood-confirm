@@ -24,17 +24,17 @@ section{background:var(--card);border:1px solid var(--line);border-radius:14px;m
 section.passed{background:linear-gradient(var(--okbg),var(--okbg)),var(--card);border:2px solid var(--ok)}
 section h2{font-size:18px;margin:0 0 12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 section h2 span{font-size:14px;font-weight:400;color:var(--mute)}
-.badge{font-size:13px;font-weight:700;color:#fff;background:var(--ok);border-radius:999px;padding:3px 12px}
-.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,4fr);gap:16px;align-items:start}
+.badge{font-style:normal;font-size:13px;font-weight:700;color:#fff;background:var(--ok);border-radius:999px;padding:3px 12px}
+.row{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:20px;align-items:start}
+.sets{display:flex;gap:20px;align-items:flex-start}
 .refs{display:grid;gap:12px}
 .lbl{font-size:13px;color:var(--mute);margin:0 0 6px;font-weight:500}
-.grp{margin-bottom:16px}
-.grp:last-child{margin-bottom:0}
+.grp{min-width:0}
 .grp>h3{font-size:15px;margin:0 0 8px;padding:4px 10px;border-radius:8px;display:inline-block;background:var(--bg)}
 .grp.r2>h3{background:#4a90e2;color:#fff}
-.gens{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:14px}
+.gens{display:flex;flex-wrap:wrap;gap:14px}
 .refs img,.gen img{width:100%;height:auto;display:block;border-radius:8px;background:var(--line);cursor:zoom-in}
-.gen{display:flex;flex-direction:column;gap:8px}
+.gen{display:flex;flex-direction:column;gap:8px;width:300px;max-width:100%}
 .gen img{outline:4px solid transparent;outline-offset:-4px;transition:outline-color .15s}
 .gen[data-s=ok] img{outline-color:var(--ok)}
 .gen[data-s=fix] img{outline-color:var(--fix)}
@@ -56,7 +56,7 @@ textarea{font:inherit;font-size:16px;width:100%;min-height:64px;padding:10px;bor
 #box{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:9;display:flex;align-items:center;justify-content:center;overflow:auto;cursor:zoom-out}
 #box[hidden]{display:none}
 #box img{max-width:100vw;max-height:100vh;object-fit:contain}
-@media(max-width:800px){.row{grid-template-columns:1fr}.refs{grid-template-columns:1fr 1fr}main,header{padding-inline:8px}section{padding:10px}.gens{grid-template-columns:1fr 1fr;gap:10px}}
+@media(max-width:800px){.row{grid-template-columns:1fr}.refs{grid-template-columns:1fr 1fr}main,header{padding-inline:8px}section{padding:10px}.sets{flex-direction:column}.sets,.grp{width:100%;flex:none!important}.gens{gap:10px}.gen{width:calc(50% - 5px)}}
 @media(prefers-reduced-motion:reduce){.gen img{transition:none}}
 </style>
 </head>
@@ -123,9 +123,9 @@ list.innerHTML = CUTS.map(c => `
    <div><p class="lbl">예시컷</p><img src="${src(c.ex)}" alt="${c.n} 예시컷" loading="lazy" decoding="async"></div>
    ${c.fit ? `<div><p class="lbl">실착용컷</p><img src="${src(c.fit)}" alt="${c.n} 실착용컷" loading="lazy" decoding="async"></div>` : ""}
   </div>
-  <div>
-   <div class="grp r1"><h3>1차 생성</h3><div class="gens">${c.r1.map(g => genHTML(c, g)).join("")}</div></div>
-   ${c.r2.length ? `<div class="grp r2"><h3>2차 피드백 수정</h3><div class="gens">${c.r2.map(g => genHTML(c, g)).join("")}</div></div>` : ""}
+  <div class="sets">
+   <div class="grp r1" style="flex:${c.r2.length ? `0 1 ${Math.min(c.r1.length, 2) * 314}px` : "1 1 auto"}"><h3>1차 생성</h3><div class="gens">${c.r1.map(g => genHTML(c, g)).join("")}</div></div>
+   ${c.r2.length ? `<div class="grp r2" style="flex:1 1 314px"><h3>2차 피드백 수정</h3><div class="gens">${c.r2.map(g => genHTML(c, g)).join("")}</div></div>` : ""}
   </div>
  </div>
 </section>`).join("");
