@@ -54,6 +54,9 @@ button:focus-visible,textarea:focus-visible{outline:3px solid #4a90e2;outline-of
 textarea{font:inherit;font-size:16px;width:100%;min-height:64px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
 .saved{font-size:12px;color:var(--mute);min-height:16px}
 .grp.r3>h3{background:#7b4fd6;color:#fff}
+.grp.r1 .gen,.grp.r2 .gen{width:210px}
+.grp.r1 .fixed,.grp.r2 .fixed{font-size:13px}
+.grp.r1 button,.grp.r2 button{font-size:14px}
 .fixed.r2n{border-left-color:#4a90e2}
 .fixed.hold{border-left-color:var(--hold)}
 .okall{background:linear-gradient(var(--okbg),var(--okbg)),var(--card);border:2px solid var(--ok)}
@@ -151,7 +154,7 @@ const okCard = c => `
    ${c.ok.map(g => `<figure><img src="${src(g.f)}" alt="${c.n} ${esc(g.l)}" loading="lazy" decoding="async"><figcaption>${g.rd === "처음부터" ? "" : g.rd + " "}${esc(g.l)}</figcaption></figure>`).join("")}
   </div>
  </div>`;
-const gw = l => `flex:0 0 auto;width:${l.length * 314 - 14}px`;
+const gw = (l, w) => `flex:0 0 auto;width:${l.length * (w + 14) - 14}px`;
 const fixSec = c => `
 <section id="cut-${c.n}">
  <h2>${c.n}<span>${esc(c.p)}</span></h2>
@@ -161,9 +164,9 @@ const fixSec = c => `
    ${c.fit ? `<div><p class="lbl">실착용컷</p><img src="${src(c.fit)}" alt="${c.n} 실착용컷" loading="lazy" decoding="async"></div>` : ""}
   </div>
   <div class="sets">
-   ${c.r1.length ? `<div class="grp r1" style="${gw(c.r1)}"><h3>1차 생성</h3><div class="gens">${c.r1.map(g => genHTML(c, g, 1)).join("")}</div></div>` : ""}
-   ${c.r2.length ? `<div class="grp r2" style="${gw(c.r2)}"><h3>2차 피드백 수정</h3><div class="gens">${c.r2.map(g => genHTML(c, g, 2)).join("")}</div></div>` : ""}
-   ${c.r3.length ? `<div class="grp r3" style="${gw(c.r3)}"><h3>3차 피드백 수정</h3><div class="gens">${c.r3.map(g => genHTML(c, g, 3)).join("")}</div></div>` : ""}
+   ${c.r1.length ? `<div class="grp r1" style="${gw(c.r1, 210)}"><h3>1차 생성</h3><div class="gens">${c.r1.map(g => genHTML(c, g, 1)).join("")}</div></div>` : ""}
+   ${c.r2.length ? `<div class="grp r2" style="${gw(c.r2, 210)}"><h3>2차 피드백 수정</h3><div class="gens">${c.r2.map(g => genHTML(c, g, 2)).join("")}</div></div>` : ""}
+   ${c.r3.length ? `<div class="grp r3" style="${gw(c.r3, 300)}"><h3>3차 피드백 수정</h3><div class="gens">${c.r3.map(g => genHTML(c, g, 3)).join("")}</div></div>` : ""}
   </div>
  </div>
 </section>`;
