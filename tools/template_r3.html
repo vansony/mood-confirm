@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1월 룩북 무드컷 컨펌</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f4f2,#121212);--card:light-dark(#ffffff,#1d1d1d);--ink:light-dark(#151515,#f2f2f2);--mute:light-dark(#6b6b6b,#a5a5a5);--line:light-dark(#e2e2de,#2c2c2c);--ok:#1f9d55;--fix:#e0a800;--hold:#d63b3b;--okbg:light-dark(rgba(31,157,85,.13),rgba(31,157,85,.2));--note:light-dark(#f7f3e6,#2a271d)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+header{max-width:1600px;margin:0 auto;padding:28px 16px 8px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(24px,4vw,40px);line-height:1.1;margin:0;font-weight:700}
+h1 small{font-size:.5em;font-weight:500;color:var(--mute);margin-left:8px}
+.sum{display:flex;gap:8px;flex-wrap:wrap;font-size:14px}
+.pill{padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.pill b{margin-left:4px}
+.sync{font-size:13px;color:var(--mute);width:100%}
+.sync.err,.saved.err{color:var(--hold)}
+main{max-width:1600px;margin:0 auto;padding:8px 16px 80px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:18px 0;padding:14px;position:relative}
+section.passed{background:linear-gradient(var(--okbg),var(--okbg)),var(--card);border:2px solid var(--ok)}
+section h2{font-size:18px;margin:0 0 12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+section h2 span{font-size:14px;font-weight:400;color:var(--mute)}
+.badge{font-style:normal;font-size:13px;font-weight:700;color:#fff;background:var(--ok);border-radius:999px;padding:3px 12px}
+.row{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:20px;align-items:start}
+.sets{display:flex;gap:20px;align-items:flex-start}
+.refs{display:grid;gap:12px}
+.lbl{font-size:13px;color:var(--mute);margin:0 0 6px;font-weight:500}
+.grp{min-width:0}
+.grp>h3{font-size:15px;margin:0 0 8px;padding:4px 10px;border-radius:8px;display:inline-block;background:var(--bg)}
+.grp.r2>h3{background:#4a90e2;color:#fff}
+.gens{display:flex;flex-wrap:wrap;gap:14px}
+.refs img,.gen img{width:100%;height:auto;display:block;border-radius:8px;background:var(--line);cursor:zoom-in}
+.gen{display:flex;flex-direction:column;gap:8px;width:300px;max-width:100%}
+.gen img{outline:4px solid transparent;outline-offset:-4px;transition:outline-color .15s}
+.gen[data-s=ok] img{outline-color:var(--ok)}
+.gen[data-s=fix] img{outline-color:var(--fix)}
+.gen[data-s=hold] img{outline-color:var(--hold)}
+.gen.gone img{opacity:.45}
+.gone-tag{font-size:12px;color:var(--mute)}
+.fixed{background:var(--note);border-left:4px solid var(--fix);border-radius:8px;padding:8px 10px;font-size:14px;white-space:pre-wrap}
+.fixed b{display:block;font-size:12px;color:var(--mute);font-weight:500}
+.fixed.okn{border-left-color:var(--ok)}
+.btns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+button{font:inherit;font-weight:700;font-size:15px;min-height:44px;border-radius:10px;border:2px solid;cursor:pointer;background:transparent}
+button:focus-visible,textarea:focus-visible{outline:3px solid #4a90e2;outline-offset:2px}
+.b-ok{border-color:var(--ok);color:var(--ok)}.b-fix{border-color:var(--fix);color:var(--fix)}.b-hold{border-color:var(--hold);color:var(--hold)}
+.gen[data-s=ok] .b-ok{background:var(--ok);color:#fff}
+.gen[data-s=fix] .b-fix{background:var(--fix);color:#1a1a1a}
+.gen[data-s=hold] .b-hold{background:var(--hold);color:#fff}
+textarea{font:inherit;font-size:16px;width:100%;min-height:64px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+.saved{font-size:12px;color:var(--mute);min-height:16px}
+.grp.r3>h3{background:#7b4fd6;color:#fff}
+.fixed.r2n{border-left-color:#4a90e2}
+.fixed.hold{border-left-color:var(--hold)}
+.okall{background:linear-gradient(var(--okbg),var(--okbg)),var(--card);border:2px solid var(--ok)}
+.okall>h2 .badge{font-size:14px}
+.okgrid{display:grid;gap:12px}
+.okcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.okcard h3{font-size:16px;margin:0 0 8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.okcard h3 span{font-size:13px;font-weight:400;color:var(--mute)}
+.okimgs{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
+.okimgs figure{margin:0;flex:0 0 150px}
+.okimgs figure.ex{opacity:.85}
+.okimgs img{width:150px;height:auto;display:block;border-radius:8px;background:var(--line);cursor:zoom-in}
+.okimgs figure:not(.ex) img{outline:3px solid var(--ok);outline-offset:-3px}
+.okimgs figcaption{font-size:12px;color:var(--mute);margin-top:4px}
+.okall.collapsed .okcard:nth-child(n+3){display:none}
+.okall.collapsed .okcard:nth-child(2){position:relative;max-height:150px;overflow:hidden}
+.okall.collapsed .okcard:nth-child(2)::after{content:"";position:absolute;inset:auto 0 0 0;height:90px;background:linear-gradient(transparent,var(--card))}
+.more{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;margin-top:10px;border:2px dashed var(--ok);color:var(--ok);background:var(--card);padding:6px 10px}
+.more .dots{font-size:28px;line-height:1;letter-spacing:6px}
+.more .txt{font-size:15px}
+.sechead{font-size:20px;margin:28px 0 0;font-weight:700}
+.sechead span{font-size:14px;font-weight:400;color:var(--mute);margin-left:8px}
+@media(max-width:800px){.okimgs figure{flex-basis:120px}.okimgs img{width:120px}}
+#box{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:9;display:flex;align-items:center;justify-content:center;overflow:auto;cursor:zoom-out}
+#box[hidden]{display:none}
+#box img{max-width:100vw;max-height:100vh;object-fit:contain}
+@media(max-width:800px){.row{grid-template-columns:1fr}.refs{grid-template-columns:1fr 1fr}main,header{padding-inline:8px}section{padding:10px}.sets{flex-direction:column}.sets,.grp{width:100%;flex:none!important}.gens{gap:10px}.gen{width:calc(50% - 5px)}}
+@media(prefers-reduced-motion:reduce){.gen img{transition:none}}
+</style>
+</head>
+<body>
+<header>
+<h1>1월 룩북 무드컷 컨펌<small>3차</small></h1>
+<div class="sum" id="sum"></div>
+<div class="sync" id="sync" hidden></div>
+</header>
+<main id="list"></main>
+<div id="box" hidden><img alt=""></div>
+<script>
+{
+const CUTS = /*CUTS*/[];
+const IMGV = /*IMGV*/{};
+const API = "https://script.google.com/macros/s/AKfycbzwPMgJHCCfs6ca9J6gLcrhaulzQAsgLM2bSrLj3gkWMEBByNWBbZx6zylDjvVUvMnR/exec";
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const stem = f => f.replace(/\.[^.]+$/, "");
+// 3차 기록 키: NN_r3_<파일 이름에서 NN_ 뺀 부분>  (1차 NN_mood_K, 2차 NN_r2_mood_K 기록과 겹치지 않음, 그 행들은 읽기만 함)
+const keyOf = f => { const s = stem(f); return s.slice(0,2) + "_r3_" + s.slice(3); };
+const key2 = f => { const s = stem(f); return s.slice(0,2) + "_r2_" + s.slice(3); };
+const src = f => `img/${f}${IMGV[f] ? "?v=" + IMGV[f] : ""}`;
+const META = {};
+CUTS.forEach(c => [["1차",c.r1],["2차",c.r2],["3차",c.r3]].forEach(([rd,l]) => l.forEach(g => { if (!g.gone) META[keyOf(g.f)] = {cut:c.n, label:"3차 검토 · " + rd + " " + g.l}; })));
+
+function genHTML(c, g, rd){
+ const k = keyOf(g.f);
+ // 지난 피드백: 1차 기록(NN_mood_K)·2차 기록(NN_r2_mood_K)을 읽어서 고정 글로만 보여줌. 이 페이지는 그 키에 쓰지 않음.
+ const fixed = rd === 3 ? "" : (rd === 1 ? `<div class="fixed" data-old="${stem(g.f)}" hidden></div>` : "") + `<div class="fixed r2n" data-old2="${key2(g.f)}" hidden></div>`;
+ const tag = g.gone ? ` <span class="gone-tag">· 최종검토에서 뺀 컷</span>` : "";
+ if (g.gone) return `
+  <div class="gen gone"><p class="lbl">${esc(g.l)}${tag}</p>
+   <img src="${src(g.f)}" alt="${c.n} ${esc(g.l)}" loading="lazy" decoding="async">${fixed}</div>`;
+ return `
+  <div class="gen" id="g-${k}" data-k="${k}">
+   <p class="lbl">${esc(g.l)}${tag}</p>
+   <img src="${src(g.f)}" alt="${c.n} ${esc(g.l)}" loading="lazy" decoding="async">
+   ${fixed}
+   <div class="btns">
+    <button class="b-ok" data-v="ok" type="button">통과</button>
+    <button class="b-fix" data-v="fix" type="button">수정</button>
+    <button class="b-hold" data-v="hold" type="button">보류</button>
+   </div>
+   <textarea placeholder="추가 수정사항 입력"></textarea>
+   <div class="saved"></div>
+  </div>`;
+}
+function fillFixed(rows){
+ const old = {};
+ (rows || []).forEach(r => { if (/^\d{2}_(r2_)?mood_\d+(_r\d)*$/.test(r.key)) old[r.key] = r; });
+ const put = (el, r, title, cls) => {
+  const note = (r?.note || "").trim(), st = (r?.status || "").trim();
+  if (!note && !st) { el.hidden = true; return; }
+  el.className = "fixed " + cls + (st === "보류" ? " hold" : st === "통과" ? " okn" : "");
+  el.innerHTML = `<b>${title}${st ? " · " + esc(st) : ""}</b>${esc(note)}`; el.hidden = false;
+ };
+ document.querySelectorAll(".fixed[data-old]").forEach(el => put(el, old[el.dataset.old], "1차 수정사항", ""));
+ document.querySelectorAll(".fixed[data-old2]").forEach(el => put(el, old[el.dataset.old2], "2차 피드백", "r2n"));
+}
+const list = document.getElementById("list");
+const OK = CUTS.filter(c => c.ok.length), FIX = CUTS.filter(c => c.fix);
+const SHOW = 2;
+const okCard = c => `
+ <div class="okcard" id="ok-${c.n}">
+  <h3>${c.n}<span>${esc(c.p)}</span><em class="badge">${c.p0 ? "처음부터 통과" : (c.ok.some(g => g.rd === "2차") ? "2차 통과" : "1차 통과")}</em>${c.fix ? `<span>· 나머지 컷은 아래 수정 칸에</span>` : ""}</h3>
+  <div class="okimgs">
+   <figure class="ex"><img src="${src(c.ex)}" alt="${c.n} 예시컷" loading="lazy" decoding="async"><figcaption>예시컷</figcaption></figure>
+   ${c.ok.map(g => `<figure><img src="${src(g.f)}" alt="${c.n} ${esc(g.l)}" loading="lazy" decoding="async"><figcaption>${g.rd === "처음부터" ? "" : g.rd + " "}${esc(g.l)}</figcaption></figure>`).join("")}
+  </div>
+ </div>`;
+const fixSec = c => `
+<section id="cut-${c.n}">
+ <h2>${c.n}<span>${esc(c.p)}</span></h2>
+ <div class="row">
+  <div class="refs">
+   <div><p class="lbl">예시컷</p><img src="${src(c.ex)}" alt="${c.n} 예시컷" loading="lazy" decoding="async"></div>
+   ${c.fit ? `<div><p class="lbl">실착용컷</p><img src="${src(c.fit)}" alt="${c.n} 실착용컷" loading="lazy" decoding="async"></div>` : ""}
+  </div>
+  <div class="sets">
+   ${c.r1.length ? `<div class="grp r1" style="flex:0 1 ${Math.min(c.r1.length, 2) * 314}px"><h3>1차 생성</h3><div class="gens">${c.r1.map(g => genHTML(c, g, 1)).join("")}</div></div>` : ""}
+   ${c.r2.length ? `<div class="grp r2" style="flex:0 1 ${Math.min(c.r2.length, 2) * 314}px"><h3>2차 피드백 수정</h3><div class="gens">${c.r2.map(g => genHTML(c, g, 2)).join("")}</div></div>` : ""}
+   ${c.r3.length ? `<div class="grp r3" style="flex:1 1 314px"><h3>3차 피드백 수정</h3><div class="gens">${c.r3.map(g => genHTML(c, g, 3)).join("")}</div></div>` : ""}
+  </div>
+ </div>
+</section>`;
+list.innerHTML = `
+<section class="okall${OK.length > SHOW ? " collapsed" : ""}" id="okall">
+ <h2>컨펌 통과<em class="badge">${OK.length}컷</em><span>처음부터 통과 + 1·2차에서 통과한 컷</span></h2>
+ <div class="okgrid">${OK.map(okCard).join("")}</div>
+ ${OK.length > SHOW ? `<button class="more" type="button" aria-expanded="false"><span class="dots">…</span><span class="txt">외 ${OK.length - SHOW}컷 접혀 있어요 · 펼치기 ▼</span></button>` : ""}
+</section>
+<p class="sechead">수정 진행 중<span>${FIX.length}컷 · 2차 피드백과 3차 수정본</span></p>
+${FIX.map(fixSec).join("")}`;
+const okall = document.getElementById("okall"), more = okall.querySelector(".more");
+more?.addEventListener("click", () => {
+ const open = okall.classList.toggle("collapsed") === false;
+ more.setAttribute("aria-expanded", open);
+ more.querySelector(".dots").hidden = open;
+ more.querySelector(".txt").textContent = open ? "접기 ▲" : `외 ${OK.length - SHOW}컷 접혀 있어요 · 펼치기 ▼`;
+ if (!open) okall.scrollIntoView({block:"start"});
+});
+
+const state = {};
+const LS = "mood-confirm-r3";
+try { Object.assign(state, JSON.parse(localStorage.getItem(LS) || "{}")); } catch(e) {}
+const saveLocal = () => { try { localStorage.setItem(LS, JSON.stringify(state)); } catch(e) {} };
+const NAME = {ok:"통과",fix:"수정",hold:"보류"};
+const CODE = {"통과":"ok","수정":"fix","보류":"hold"};
+function paint(k){
+ const el = document.getElementById("g-"+k); if (!el) return;
+ const s = state[k] || {};
+ el.dataset.s = s.status || "";
+ const ta = el.querySelector("textarea");
+ if (document.activeElement !== ta && ta.value !== (s.note || "")) ta.value = s.note || "";
+}
+function summary(){
+ const all = Object.keys(META), cnt = {ok:0,fix:0,hold:0};
+ all.forEach(k => { const s = state[k]?.status; if (s in cnt) cnt[s]++; });
+ document.getElementById("sum").innerHTML =
+  `<span class="pill" style="border-color:var(--ok)">통과<b>${cnt.ok}</b></span>`+
+  `<span class="pill" style="border-color:var(--fix)">수정<b>${cnt.fix}</b></span>`+
+  `<span class="pill" style="border-color:var(--hold)">보류<b>${cnt.hold}</b></span>`+
+  `<span class="pill">남음<b>${all.length - cnt.ok - cnt.fix - cnt.hold}</b></span>`;
+}
+const syncEl = document.getElementById("sync");
+const setSync = (t, err) => { syncEl.textContent = t; syncEl.classList.toggle("err", !!err); syncEl.hidden = !err; };
+function setMsg(k, t, err){ const m = document.querySelector(`#g-${k} .saved`); if (m) { m.textContent = t; m.classList.toggle("err", !!err); } }
+
+let pending;
+try { pending = new Set(JSON.parse(localStorage.getItem(LS + "-pending") || "[]")); } catch(e) { pending = new Set(); }
+const savePending = () => { try { localStorage.setItem(LS + "-pending", JSON.stringify([...pending])); } catch(e) {} };
+let busy = false, retryT = null;
+const PREVIEW = location.protocol === "file:" || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+async function flush(){
+ if (PREVIEW || busy || !pending.size) return;
+ busy = true;
+ for (const k of [...pending]) {
+  if (!META[k]) { pending.delete(k); savePending(); continue; }
+  const s = state[k] || {}, sent = s.updated;
+  setMsg(k, "저장 중…");
+  try {
+   const r = await fetch(API, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"},
+    body: JSON.stringify({key:k, cut:META[k].cut, label:META[k].label, status:NAME[s.status]||"", note:s.note||"", updated:sent})});
+   const j = await r.json();
+   if (!j.ok) throw new Error(j.error || "fail");
+   if ((state[k]||{}).updated === sent) { pending.delete(k); savePending(); setMsg(k, "저장됨"); }
+  } catch(e) {
+   setMsg(k, "저장 안 됨, 다시 시도할게", true);
+   busy = false; clearTimeout(retryT); retryT = setTimeout(flush, 5000); return;
+  }
+ }
+ busy = false;
+ if (pending.size) flush();
+}
+function touch(k){
+ if (PREVIEW) { state[k] = {...(state[k]||{}), updated: new Date().toISOString()}; summary(); setMsg(k, "미리보기: 저장 안 함"); return; }
+ state[k] = {...(state[k]||{}), updated: new Date().toISOString()};
+ saveLocal(); summary(); pending.add(k); savePending(); flush();
+}
+async function load(){
+ setSync("불러오는 중…");
+ try {
+  const r = await fetch(API + "?t=" + Date.now());
+  const j = await r.json();
+  if (!j.ok) throw new Error();
+  const byKey = {};
+  j.rows.forEach(row => { if (META[row.key]) byKey[row.key] = row; });
+  Object.keys(META).forEach(k => {
+   if (pending.has(k)) return;
+   const row = byKey[k];
+   state[k] = row ? {status: CODE[row.status] || "", note: row.note || "", updated: row.updated} : {};
+  });
+  fillFixed(j.rows);
+  saveLocal(); Object.keys(state).forEach(paint); summary();
+  setSync(PREVIEW ? "미리보기라 여기서 누른 건 시트에 저장 안 돼." : "", PREVIEW); flush();
+ } catch(e) { setSync("기록을 못 불러왔어. 새로고침해줘.", true); }
+}
+const timers = {};
+list.addEventListener("click", e => {
+ const im = e.target.closest(".refs img,.gen img,.okimgs img");
+ if (im) { openBox(im); return; }
+ const b = e.target.closest("button[data-v]"); if (!b) return;
+ const k = b.closest(".gen").dataset.k;
+ state[k] = {...(state[k]||{}), status: state[k]?.status === b.dataset.v ? "" : b.dataset.v};
+ paint(k); touch(k);
+});
+list.addEventListener("input", e => {
+ if (e.target.tagName !== "TEXTAREA") return;
+ const k = e.target.closest(".gen").dataset.k;
+ state[k] = {...(state[k]||{}), note: e.target.value};
+ clearTimeout(timers[k]); setMsg(k, "");
+ timers[k] = setTimeout(() => touch(k), 700);
+});
+const box = document.getElementById("box"), boxImg = box.querySelector("img");
+function openBox(im){ boxImg.src = im.src; boxImg.alt = im.alt; box.hidden = false; document.body.style.overflow = "hidden"; }
+function closeBox(){ box.hidden = true; boxImg.src = ""; document.body.style.overflow = ""; }
+box.addEventListener("click", closeBox);
+addEventListener("keydown", e => { if (e.key === "Escape" && !box.hidden) closeBox(); });
+Object.keys(state).forEach(paint); summary(); load();
+}
+</script>
+</body>
+</html>
