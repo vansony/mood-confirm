@@ -26,7 +26,7 @@ section h2{font-size:18px;margin:0 0 12px;display:flex;gap:10px;align-items:cent
 section h2 span{font-size:14px;font-weight:400;color:var(--mute)}
 .badge{font-style:normal;font-size:13px;font-weight:700;color:#fff;background:var(--ok);border-radius:999px;padding:3px 12px}
 .row{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:20px;align-items:start}
-.sets{display:flex;gap:20px;align-items:flex-start}
+.sets{display:flex;flex-wrap:wrap;gap:20px 28px;align-items:flex-start}
 .refs{display:grid;gap:12px}
 .lbl{font-size:13px;color:var(--mute);margin:0 0 6px;font-weight:500}
 .grp{min-width:0}
@@ -53,16 +53,46 @@ button:focus-visible,textarea:focus-visible{outline:3px solid #4a90e2;outline-of
 .gen[data-s=hold] .b-hold{background:var(--hold);color:#fff}
 textarea{font:inherit;font-size:16px;width:100%;min-height:64px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
 .saved{font-size:12px;color:var(--mute);min-height:16px}
+.grp.r3>h3{background:#7b4fd6;color:#fff}
+.grp.okg>h3{background:var(--ok);color:#fff}
+.grp.okg .gen{width:210px}
+.okgen img{width:100%;height:auto;display:block;border-radius:8px;outline:3px solid var(--ok);outline-offset:-3px;cursor:zoom-in}
+.grp.r1 .gen,.grp.r2 .gen{width:210px}
+.grp.r1 .fixed,.grp.r2 .fixed{font-size:13px}
+.grp.r1 button,.grp.r2 button{font-size:14px}
+.fixed.r2n{border-left-color:#4a90e2}
+.fixed.hold{border-left-color:var(--hold)}
+.okall{background:linear-gradient(var(--okbg),var(--okbg)),var(--card);border:2px solid var(--ok)}
+.okall>h2 .badge{font-size:14px}
+.okgrid{display:grid;gap:12px}
+.okcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.okcard h3{font-size:16px;margin:0 0 8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.okcard h3 span{font-size:13px;font-weight:400;color:var(--mute)}
+.okimgs{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
+.okimgs figure{margin:0;flex:0 0 150px}
+.okimgs figure.ex{opacity:.85}
+.okimgs img{width:150px;height:auto;display:block;border-radius:8px;background:var(--line);cursor:zoom-in}
+.okimgs figure:not(.ex) img{outline:3px solid var(--ok);outline-offset:-3px}
+.okimgs figcaption{font-size:12px;color:var(--mute);margin-top:4px}
+.okall.collapsed .okcard:nth-child(n+3){display:none}
+.okall.collapsed .okcard:nth-child(2){position:relative;max-height:150px;overflow:hidden}
+.okall.collapsed .okcard:nth-child(2)::after{content:"";position:absolute;inset:auto 0 0 0;height:90px;background:linear-gradient(transparent,var(--card))}
+.more{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;margin-top:10px;border:2px dashed var(--ok);color:var(--ok);background:var(--card);padding:6px 10px}
+.more .dots{font-size:28px;line-height:1;letter-spacing:6px}
+.more .txt{font-size:15px}
+.sechead{font-size:20px;margin:28px 0 0;font-weight:700}
+.sechead span{font-size:14px;font-weight:400;color:var(--mute);margin-left:8px}
+@media(max-width:800px){.okimgs figure{flex-basis:120px}.okimgs img{width:120px}}
 #box{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:9;display:flex;align-items:center;justify-content:center;overflow:auto;cursor:zoom-out}
 #box[hidden]{display:none}
 #box img{max-width:100vw;max-height:100vh;object-fit:contain}
-@media(max-width:800px){.row{grid-template-columns:1fr}.refs{grid-template-columns:1fr 1fr}main,header{padding-inline:8px}section{padding:10px}.sets{flex-direction:column}.sets,.grp{width:100%;flex:none!important}.gens{gap:10px}.gen{width:calc(50% - 5px)}}
+@media(max-width:800px){.row{grid-template-columns:1fr}.refs{grid-template-columns:1fr 1fr}main,header{padding-inline:8px}section{padding:10px}.sets{flex-direction:column}.sets,.grp{width:100%!important;flex:none!important}.gens{gap:10px}.grp .gen{width:calc(50% - 5px)!important}}
 @media(prefers-reduced-motion:reduce){.gen img{transition:none}}
 </style>
 </head>
 <body>
 <header>
-<h1>1월 룩북 무드컷 컨펌<small>2차</small></h1>
+<h1>1월 룩북 무드컷 컨펌<small>3차</small></h1>
 <div class="sum" id="sum"></div>
 <div class="sync" id="sync" hidden></div>
 </header>
@@ -70,1094 +100,23 @@ textarea{font:inherit;font-size:16px;width:100%;min-height:64px;padding:10px;bor
 <div id="box" hidden><img alt=""></div>
 <script>
 {
-const CUTS = [
-{
-"n": "01",
-"p": "마스걸 아플리케 후드집업 · 네이비",
-"ex": "01_ex.png",
-"fit": "fit_navy.jpg",
-"passed": false,
-"r1": [
-{
-"f": "01_mood_5.jpg",
-"l": "최종무드컷_5"
-}
-],
-"r2": [
-{
-"f": "01_mood_6.jpg",
-"l": "최종무드컷_6",
-"r2": 1
-}
-]
-},
-{
-"n": "02",
-"p": "마스걸 아플리케 후드집업 · 네이비",
-"ex": "02_ex.png",
-"fit": "fit_navy.jpg",
-"passed": false,
-"r1": [
-{
-"f": "02_mood_3.jpg",
-"l": "최종무드컷_3"
-},
-{
-"f": "02_mood_4.jpg",
-"l": "최종무드컷_4",
-"gone": 1
-}
-],
-"r2": [
-{
-"f": "02_mood_6.jpg",
-"l": "최종무드컷_6",
-"r2": 1
-},
-{
-"f": "02_mood_7.jpg",
-"l": "최종무드컷_7",
-"r2": 1
-}
-]
-},
-{
-"n": "03",
-"p": "마스걸 아플리케 후드집업 · 네이비",
-"ex": "03_ex.png",
-"fit": "fit_navy.jpg",
-"passed": false,
-"r1": [
-{
-"f": "03_mood_3.jpg",
-"l": "최종무드컷_3"
-}
-],
-"r2": [
-{
-"f": "03_mood_6.jpg",
-"l": "최종무드컷_6",
-"r2": 1
-}
-]
-},
-{
-"n": "04",
-"p": "마스걸 아플리케 후드집업 · 네이비",
-"ex": "04_ex.png",
-"fit": "fit_navy.jpg",
-"passed": true,
-"r1": [
-{
-"f": "04_mood_1.jpg",
-"l": "최종무드컷_1"
-}
-],
-"r2": []
-},
-{
-"n": "05",
-"p": "마스걸 아플리케 후드집업 · 네이비",
-"ex": "05_ex.png",
-"fit": "fit_navy.jpg",
-"passed": true,
-"r1": [
-{
-"f": "05_mood_4.jpg",
-"l": "최종무드컷_4"
-}
-],
-"r2": []
-},
-{
-"n": "06",
-"p": "마스걸 아플리케 후드집업 · 네이비",
-"ex": "06_ex.png",
-"fit": "fit_4138.jpg",
-"passed": false,
-"r1": [
-{
-"f": "06_mood_3.jpg",
-"l": "최종무드컷_3"
-}
-],
-"r2": [
-{
-"f": "06_mood_6.jpg",
-"l": "최종무드컷_6",
-"r2": 1
-}
-]
-},
-{
-"n": "07",
-"p": "마스걸 아플리케 후드집업 · 네이비",
-"ex": "07_ex.png",
-"fit": "fit_4139.jpg",
-"passed": false,
-"r1": [
-{
-"f": "07_mood_3.jpg",
-"l": "최종무드컷_3"
-}
-],
-"r2": [
-{
-"f": "07_mood_5.jpg",
-"l": "최종무드컷_5",
-"r2": 1
-},
-{
-"f": "07_mood_6.jpg",
-"l": "최종무드컷_6",
-"r2": 1
-},
-{
-"f": "07_mood_7.jpg",
-"l": "최종무드컷_7",
-"r2": 1
-}
-]
-},
-{
-"n": "08",
-"p": "마스걸 아플리케 후드집업 · 네이비",
-"ex": "08_ex.png",
-"fit": "fit_4138.jpg",
-"passed": false,
-"r1": [
-{
-"f": "08_mood_3.jpg",
-"l": "최종무드컷_3"
-},
-{
-"f": "08_mood_6.jpg",
-"l": "최종무드컷_6"
-}
-],
-"r2": [
-{
-"f": "08_mood_8.jpg",
-"l": "최종무드컷_8",
-"r2": 1
-},
-{
-"f": "08_mood_11.jpg",
-"l": "최종무드컷_11",
-"r2": 1
-},
-{
-"f": "08_mood_14.jpg",
-"l": "최종무드컷_14",
-"r2": 1
-},
-{
-"f": "08_mood_15.jpg",
-"l": "최종무드컷_15",
-"r2": 1
-}
-]
-},
-{
-"n": "09",
-"p": "마스걸 아플리케 후드집업 · 멜란지그레이",
-"ex": "09_ex.png",
-"fit": "fit_4028.jpg",
-"passed": false,
-"r1": [
-{
-"f": "09_mood_4.jpg",
-"l": "최종무드컷_4"
-},
-{
-"f": "09_mood_5.jpg",
-"l": "최종무드컷_5"
-}
-],
-"r2": [
-{
-"f": "09_mood_8.jpg",
-"l": "최종무드컷_8",
-"r2": 1
-}
-]
-},
-{
-"n": "10",
-"p": "마스걸 아플리케 후드집업 · 멜란지그레이",
-"ex": "10_ex.png",
-"fit": "fit_4028.jpg",
-"passed": false,
-"r1": [
-{
-"f": "10_mood_5.jpg",
-"l": "최종무드컷_5"
-}
-],
-"r2": [
-{
-"f": "10_mood_7.jpg",
-"l": "최종무드컷_7",
-"r2": 1
-}
-]
-},
-{
-"n": "11",
-"p": "마스걸 아플리케 후드집업 · 멜란지그레이",
-"ex": "11_ex.png",
-"fit": "fit_4028.jpg",
-"passed": false,
-"r1": [
-{
-"f": "11_mood_3.jpg",
-"l": "최종무드컷_3"
-},
-{
-"f": "11_mood_4.jpg",
-"l": "최종무드컷_4"
-}
-],
-"r2": [
-{
-"f": "11_mood_5.jpg",
-"l": "최종무드컷_5",
-"r2": 1
-},
-{
-"f": "11_mood_6.jpg",
-"l": "최종무드컷_6",
-"r2": 1
-}
-]
-},
-{
-"n": "12",
-"p": "마스걸 아플리케 후드집업 · 멜란지그레이",
-"ex": "12_ex.png",
-"fit": "fit_4028.jpg",
-"passed": false,
-"r1": [
-{
-"f": "12_mood_3.jpg",
-"l": "최종무드컷_3"
-}
-],
-"r2": [
-{
-"f": "12_mood_6.jpg",
-"l": "최종무드컷_6",
-"r2": 1
-}
-]
-},
-{
-"n": "13",
-"p": "마스걸 아플리케 후드집업 · 멜란지그레이",
-"ex": "13_ex.png",
-"fit": "fit_4028.jpg",
-"passed": false,
-"r1": [
-{
-"f": "13_mood_3.jpg",
-"l": "최종무드컷_3"
-}
-],
-"r2": [
-{
-"f": "13_mood_4.jpg",
-"l": "최종무드컷_4",
-"r2": 1
-}
-]
-},
-{
-"n": "14",
-"p": "마스걸 아플리케 후드집업 · 멜란지그레이",
-"ex": "14_ex.png",
-"fit": "fit_4028.jpg",
-"passed": false,
-"r1": [
-{
-"f": "14_mood_2.jpg",
-"l": "최종무드컷_2"
-}
-],
-"r2": [
-{
-"f": "14_mood_4.jpg",
-"l": "최종무드컷_4",
-"r2": 1
-}
-]
-},
-{
-"n": "15",
-"p": "마스걸 아플리케 후드집업 · 멜란지그레이",
-"ex": "15_ex.png",
-"fit": "fit_4028.jpg",
-"passed": false,
-"r1": [
-{
-"f": "15_mood_3.jpg",
-"l": "최종무드컷_3"
-}
-],
-"r2": [
-{
-"f": "15_mood_5.jpg",
-"l": "최종무드컷_5",
-"r2": 1
-},
-{
-"f": "15_mood_6.jpg",
-"l": "최종무드컷_6",
-"r2": 1
-},
-{
-"f": "15_mood_9.jpg",
-"l": "최종무드컷_9",
-"r2": 1
-},
-{
-"f": "15_mood_10.jpg",
-"l": "최종무드컷_10",
-"r2": 1
-},
-{
-"f": "15_mood_11.jpg",
-"l": "최종무드컷_11",
-"r2": 1
-},
-{
-"f": "15_mood_12.jpg",
-"l": "최종무드컷_12",
-"r2": 1
-}
-]
-},
-{
-"n": "16",
-"p": "마스걸 아플리케 후드집업 · 멜란지그레이",
-"ex": "16_ex.png",
-"fit": "fit_4028.jpg",
-"passed": false,
-"r1": [
-{
-"f": "16_mood_3.jpg",
-"l": "최종무드컷_3"
-}
-],
-"r2": [
-{
-"f": "16_mood_8.jpg",
-"l": "최종무드컷_8",
-"r2": 1
-},
-{
-"f": "16_mood_10.jpg",
-"l": "최종무드컷_10",
-"r2": 1
-}
-]
-},
-{
-"n": "17",
-"p": "마스걸즈 원숄더 스웻셔츠 · 스카이블루",
-"ex": "17_ex.png",
-"fit": "fit_4060.jpg",
-"passed": false,
-"r1": [
-{
-"f": "17_mood_3.jpg",
-"l": "최종무드컷_3"
-}
-],
-"r2": [
-{
-"f": "17_mood_10.jpg",
-"l": "최종무드컷_10",
-"r2": 1
-}
-]
-},
-{
-"n": "18",
-"p": "마스걸즈 원숄더 스웻셔츠 · 스카이블루",
-"ex": "18_ex.png",
-"fit": "fit_4060.jpg",
-"passed": true,
-"r1": [
-{
-"f": "18_mood_1.jpg",
-"l": "최종무드컷_1"
-},
-{
-"f": "18_mood_2.jpg",
-"l": "최종무드컷_2"
-},
-{
-"f": "18_mood_3.jpg",
-"l": "최종무드컷_3"
-},
-{
-"f": "18_mood_5.jpg",
-"l": "최종무드컷_5"
-}
-],
-"r2": []
-},
-{
-"n": "19",
-"p": "마스걸즈 원숄더 스웻셔츠 · 스카이블루",
-"ex": "19_ex.png",
-"fit": "fit_4060.jpg",
-"passed": false,
-"r1": [
-{
-"f": "19_mood_2.jpg",
-"l": "최종무드컷_2"
-},
-{
-"f": "19_mood_3.jpg",
-"l": "최종무드컷_3"
-}
-],
-"r2": [
-{
-"f": "19_mood_5.jpg",
-"l": "최종무드컷_5",
-"r2": 1
-}
-]
-},
-{
-"n": "20",
-"p": "마스걸즈 원숄더 스웻셔츠 · 스카이블루",
-"ex": "20_ex.png",
-"fit": "fit_4060.jpg",
-"passed": false,
-"r1": [
-{
-"f": "20_mood_4.jpg",
-"l": "최종무드컷_4"
-}
-],
-"r2": [
-{
-"f": "20_mood_6.jpg",
-"l": "최종무드컷_6",
-"r2": 1
-}
-]
-},
-{
-"n": "21",
-"p": "마스걸즈 원숄더 스웻셔츠 · 스카이블루",
-"ex": "21_ex.png",
-"fit": "fit_4060.jpg",
-"passed": false,
-"r1": [
-{
-"f": "21_mood_2.jpg",
-"l": "최종무드컷_2"
-}
-],
-"r2": [
-{
-"f": "21_mood_21.jpg",
-"l": "최종무드컷_21",
-"r2": 1
-}
-]
-},
-{
-"n": "22",
-"p": "마스걸즈 후디 · 스카이블루",
-"ex": "22_ex.png",
-"fit": "fit_4120.jpg",
-"passed": false,
-"r1": [
-{
-"f": "22_mood_1.jpg",
-"l": "최종무드컷_1"
-}
-],
-"r2": [
-{
-"f": "22_mood_6.jpg",
-"l": "최종무드컷_6",
-"r2": 1
-}
-]
-},
-{
-"n": "23",
-"p": "마스걸즈 후디 · 스카이블루",
-"ex": "23_ex.png",
-"fit": "fit_4120.jpg",
-"passed": false,
-"r1": [
-{
-"f": "23_mood_1.jpg",
-"l": "최종무드컷_1"
-},
-{
-"f": "23_mood_2.jpg",
-"l": "최종무드컷_2"
-}
-],
-"r2": [
-{
-"f": "23_mood_6.jpg",
-"l": "최종무드컷_6",
-"r2": 1
-}
-]
-},
-{
-"n": "24",
-"p": "마스걸즈 후디 · 스카이블루",
-"ex": "24_ex.png",
-"fit": "fit_4120.jpg",
-"passed": false,
-"r1": [
-{
-"f": "24_mood_2.jpg",
-"l": "최종무드컷_2"
-},
-{
-"f": "24_mood_5.jpg",
-"l": "최종무드컷_5",
-"gone": 1
-}
-],
-"r2": [
-{
-"f": "24_mood_10.jpg",
-"l": "최종무드컷_10",
-"r2": 1
-}
-]
-},
-{
-"n": "25",
-"p": "마스걸즈 후디 · 스카이블루",
-"ex": "25_ex.png",
-"fit": "fit_4120.jpg",
-"passed": false,
-"r1": [
-{
-"f": "25_mood_3.jpg",
-"l": "최종무드컷_3"
-},
-{
-"f": "25_mood_4.jpg",
-"l": "최종무드컷_4"
-},
-{
-"f": "25_mood_7.jpg",
-"l": "최종무드컷_7"
-},
-{
-"f": "25_mood_8.jpg",
-"l": "최종무드컷_8"
-}
-],
-"r2": [
-{
-"f": "25_mood_5.jpg",
-"l": "최종무드컷_5",
-"r2": 1
-}
-]
-},
-{
-"n": "26",
-"p": "마스걸즈 후디 · 차콜",
-"ex": "26_ex.png",
-"fit": "fit_4077.jpg",
-"passed": false,
-"r1": [
-{
-"f": "26_mood_2.jpg",
-"l": "최종무드컷_2",
-"gone": 1
-},
-{
-"f": "26_mood_3.jpg",
-"l": "최종무드컷_3"
-}
-],
-"r2": [
-{
-"f": "26_mood_7.jpg",
-"l": "최종무드컷_7",
-"r2": 1
-}
-]
-},
-{
-"n": "27",
-"p": "마스걸즈 후디 · 차콜",
-"ex": "27_ex.png",
-"fit": "fit_4077.jpg",
-"passed": false,
-"r1": [
-{
-"f": "27_mood_1.jpg",
-"l": "최종무드컷_1"
-}
-],
-"r2": [
-{
-"f": "27_mood_5.jpg",
-"l": "최종무드컷_5",
-"r2": 1
-}
-]
-},
-{
-"n": "28",
-"p": "마스걸즈 후디 · 차콜",
-"ex": "28_ex.png",
-"fit": "fit_4077.jpg",
-"passed": false,
-"r1": [
-{
-"f": "28_mood_2.jpg",
-"l": "최종무드컷_2"
-},
-{
-"f": "28_mood_3.jpg",
-"l": "최종무드컷_3"
-}
-],
-"r2": [
-{
-"f": "28_mood_5.jpg",
-"l": "최종무드컷_5",
-"r2": 1
-}
-]
-},
-{
-"n": "29",
-"p": "마스걸즈 후디 · 차콜",
-"ex": "29_ex.png",
-"fit": "fit_4077.jpg",
-"passed": false,
-"r1": [
-{
-"f": "29_mood_1.jpg",
-"l": "최종무드컷_1"
-}
-],
-"r2": [
-{
-"f": "29_mood_4.jpg",
-"l": "최종무드컷_4",
-"r2": 1
-}
-]
-},
-{
-"n": "30",
-"p": "빈티지 럭비 티셔츠 (국내생산) · 레드",
-"ex": "30_ex.png",
-"fit": "fit_4067.jpg",
-"passed": true,
-"r1": [
-{
-"f": "30_mood_6.jpg",
-"l": "최종무드컷_6"
-}
-],
-"r2": []
-},
-{
-"n": "31",
-"p": "빈티지 럭비 티셔츠 (국내생산) · 레드",
-"ex": "31_ex.png",
-"fit": "fit_4067.jpg",
-"passed": false,
-"r1": [
-{
-"f": "31_mood_3.jpg",
-"l": "최종무드컷_3"
-}
-],
-"r2": [
-{
-"f": "31_mood_5.jpg",
-"l": "최종무드컷_5",
-"r2": 1
-}
-]
-},
-{
-"n": "32",
-"p": "빈티지 럭비 티셔츠 (국내생산) · 레드",
-"ex": "32_ex.png",
-"fit": "fit_4067.jpg",
-"passed": true,
-"r1": [
-{
-"f": "32_mood_5.jpg",
-"l": "최종무드컷_5"
-}
-],
-"r2": []
-},
-{
-"n": "33",
-"p": "빈티지 럭비 티셔츠 (중국생산) · 블랙",
-"ex": "33_ex.png",
-"fit": "fit_4300.jpg",
-"passed": true,
-"r1": [
-{
-"f": "33_mood_5.jpg",
-"l": "최종무드컷_5"
-},
-{
-"f": "33_mood_6.jpg",
-"l": "최종무드컷_6"
-}
-],
-"r2": []
-},
-{
-"n": "34",
-"p": "빈티지 럭비 티셔츠 (중국생산) · 블랙",
-"ex": "34_ex.png",
-"fit": "fit_4300.jpg",
-"passed": true,
-"r1": [
-{
-"f": "34_mood_5.jpg",
-"l": "최종무드컷_5"
-}
-],
-"r2": []
-},
-{
-"n": "35",
-"p": "빈티지 럭비 티셔츠 (중국생산) · 블랙",
-"ex": "35_ex.png",
-"fit": "fit_4300.jpg",
-"passed": false,
-"r1": [
-{
-"f": "35_mood_3.jpg",
-"l": "최종무드컷_3"
-},
-{
-"f": "35_mood_4.jpg",
-"l": "최종무드컷_4"
-}
-],
-"r2": [
-{
-"f": "35_mood_7.jpg",
-"l": "최종무드컷_7",
-"r2": 1
-}
-]
-},
-{
-"n": "36",
-"p": "빈티지 럭비 티셔츠 (중국생산) · 블랙",
-"ex": "36_ex.png",
-"fit": "fit_4300.jpg",
-"passed": false,
-"r1": [
-{
-"f": "36_mood_3.jpg",
-"l": "최종무드컷_3"
-}
-],
-"r2": [
-{
-"f": "36_mood_8.jpg",
-"l": "최종무드컷_8",
-"r2": 1
-}
-]
-},
-{
-"n": "37",
-"p": "빈티지 럭비 티셔츠 (중국생산) · 블랙",
-"ex": "37_ex.png",
-"fit": "fit_4301.jpg",
-"passed": true,
-"r1": [
-{
-"f": "37_mood_5.jpg",
-"l": "최종무드컷_5"
-}
-],
-"r2": []
-},
-{
-"n": "38",
-"p": "빈티지 럭비 티셔츠 (중국생산) · 핑크",
-"ex": "38_ex.png",
-"fit": "fit_4085.jpg",
-"passed": true,
-"r1": [
-{
-"f": "38_mood_3.jpg",
-"l": "최종무드컷_3"
-}
-],
-"r2": []
-},
-{
-"n": "39",
-"p": "빈티지 럭비 티셔츠 (중국생산) · 핑크",
-"ex": "39_ex.png",
-"fit": "fit_4085.jpg",
-"passed": false,
-"r1": [
-{
-"f": "39_mood_6.jpg",
-"l": "최종무드컷_6"
-}
-],
-"r2": [
-{
-"f": "39_mood_8.jpg",
-"l": "최종무드컷_8",
-"r2": 1
-}
-]
-},
-{
-"n": "40",
-"p": "빈티지 럭비 티셔츠 (중국생산) · 핑크",
-"ex": "40_ex.png",
-"fit": "fit_4085.jpg",
-"passed": true,
-"r1": [
-{
-"f": "40_mood_4.jpg",
-"l": "최종무드컷_4"
-}
-],
-"r2": []
-},
-{
-"n": "41",
-"p": "빈티지 럭비 티셔츠 (중국생산) · 핑크",
-"ex": "41_ex.png",
-"fit": "fit_4085.jpg",
-"passed": false,
-"r1": [
-{
-"f": "41_mood_4.jpg",
-"l": "최종무드컷_4"
-}
-],
-"r2": [
-{
-"f": "41_mood_5.jpg",
-"l": "최종무드컷_5",
-"r2": 1
-},
-{
-"f": "41_mood_6.jpg",
-"l": "최종무드컷_6",
-"r2": 1
-}
-]
-},
-{
-"n": "42",
-"p": "빈티지 럭비 티셔츠 (중국생산) · 핑크",
-"ex": "42_ex.png",
-"fit": "fit_4085.jpg",
-"passed": false,
-"r1": [
-{
-"f": "42_mood_3.jpg",
-"l": "최종무드컷_3"
-},
-{
-"f": "42_mood_4.jpg",
-"l": "최종무드컷_4"
-}
-],
-"r2": [
-{
-"f": "42_mood_7.jpg",
-"l": "최종무드컷_7",
-"r2": 1
-}
-]
-},
-{
-"n": "43",
-"p": "실켓 래글런 롱슬리브 · 네이비",
-"ex": "43_ex.png",
-"fit": "fit_4321.jpg",
-"passed": false,
-"r1": [
-{
-"f": "43_mood_2.jpg",
-"l": "최종무드컷_2"
-}
-],
-"r2": [
-{
-"f": "43_mood_3.jpg",
-"l": "최종무드컷_3",
-"r2": 1
-}
-]
-},
-{
-"n": "44",
-"p": "실켓 래글런 롱슬리브 · 네이비",
-"ex": "44_ex.png",
-"fit": "fit_4320.jpg",
-"passed": false,
-"r1": [
-{
-"f": "44_mood_2.jpg",
-"l": "최종무드컷_2"
-}
-],
-"r2": [
-{
-"f": "44_mood_4.jpg",
-"l": "최종무드컷_4",
-"r2": 1
-}
-]
-},
-{
-"n": "45",
-"p": "실켓 래글런 롱슬리브 · 네이비",
-"ex": "45_ex.png",
-"fit": "fit_4319.jpg",
-"passed": false,
-"r1": [
-{
-"f": "45_mood_1.jpg",
-"l": "최종무드컷_1"
-}
-],
-"r2": [
-{
-"f": "45_mood_2.jpg",
-"l": "최종무드컷_2",
-"r2": 1
-}
-]
-},
-{
-"n": "46",
-"p": "실켓 래글런 롱슬리브 · 네이비",
-"ex": "46_ex.png",
-"fit": "fit_4319.jpg",
-"passed": true,
-"r1": [
-{
-"f": "46_mood_2.jpg",
-"l": "최종무드컷_2"
-}
-],
-"r2": []
-},
-{
-"n": "47",
-"p": "실켓 래글런 롱슬리브 · 블랙",
-"ex": "47_ex.png",
-"fit": "fit_4119.jpg",
-"passed": true,
-"r1": [
-{
-"f": "47_mood_3.jpg",
-"l": "최종무드컷_3"
-}
-],
-"r2": []
-},
-{
-"n": "48",
-"p": "실켓 래글런 롱슬리브 · 블랙",
-"ex": "48_ex.png",
-"fit": "fit_4117.jpg",
-"passed": false,
-"r1": [
-{
-"f": "48_mood_4.jpg",
-"l": "최종무드컷_4"
-},
-{
-"f": "48_mood_5.jpg",
-"l": "최종무드컷_5"
-}
-],
-"r2": [
-{
-"f": "48_mood_7.jpg",
-"l": "최종무드컷_7",
-"r2": 1
-},
-{
-"f": "48_mood_9.jpg",
-"l": "최종무드컷_9",
-"r2": 1
-}
-]
-},
-{
-"n": "49",
-"p": "실켓 래글런 롱슬리브 · 블랙",
-"ex": "49_ex.png",
-"fit": "fit_4117.jpg",
-"passed": false,
-"r1": [
-{
-"f": "49_mood_1.jpg",
-"l": "최종무드컷_1"
-},
-{
-"f": "49_mood_2.jpg",
-"l": "최종무드컷_2"
-}
-],
-"r2": [
-{
-"f": "49_mood_3.jpg",
-"l": "최종무드컷_3",
-"r2": 1
-},
-{
-"f": "49_mood_4.jpg",
-"l": "최종무드컷_4",
-"r2": 1
-}
-]
-}
-];
+const CUTS = [{"n": "01", "p": "마스걸 아플리케 후드집업 · 네이비", "ex": "01_ex.png", "fit": "fit_navy.jpg", "p0": false, "ok": [], "fix": true, "r1": [{"f": "01_mood_5.jpg", "l": "최종무드컷_5"}], "r2": [{"f": "01_mood_6.jpg", "l": "최종무드컷_6"}], "r3": [{"f": "01_mood_7.jpg", "l": "최종무드컷_7"}]}, {"n": "02", "p": "마스걸 아플리케 후드집업 · 네이비", "ex": "02_ex.png", "fit": "fit_navy.jpg", "p0": false, "ok": [{"f": "02_mood_6.jpg", "l": "최종무드컷_6", "rd": "2차"}], "fix": false, "r1": [], "r2": [], "r3": []}, {"n": "03", "p": "마스걸 아플리케 후드집업 · 네이비", "ex": "03_ex.png", "fit": "fit_navy.jpg", "p0": false, "ok": [{"f": "03_mood_6.jpg", "l": "최종무드컷_6", "rd": "2차"}], "fix": false, "r1": [], "r2": [], "r3": []}, {"n": "04", "p": "마스걸 아플리케 후드집업 · 네이비", "ex": "04_ex.png", "fit": "fit_navy.jpg", "p0": true, "ok": [{"f": "04_mood_1.jpg", "l": "최종무드컷_1", "rd": "처음부터"}], "fix": false, "r1": [], "r2": [], "r3": []}, {"n": "05", "p": "마스걸 아플리케 후드집업 · 네이비", "ex": "05_ex.png", "fit": "fit_navy.jpg", "p0": true, "ok": [{"f": "05_mood_4.jpg", "l": "최종무드컷_4", "rd": "처음부터"}], "fix": false, "r1": [], "r2": [], "r3": []}, {"n": "06", "p": "마스걸 아플리케 후드집업 · 네이비", "ex": "06_ex.png", "fit": "fit_4138.jpg", "p0": false, "ok": [], "fix": true, "r1": [{"f": "06_mood_3.jpg", "l": "최종무드컷_3"}], "r2": [{"f": "06_mood_6.jpg", "l": "최종무드컷_6"}], "r3": [{"f": "06_mood_7.jpg", "l": "최종무드컷_7"}, {"f": "06_mood_11.jpg", "l": "최종무드컷_11"}]}, {"n": "07", "p": "마스걸 아플리케 후드집업 · 네이비", "ex": "07_ex.png", "fit": "fit_4139.jpg", "p0": false, "ok": [{"f": "07_mood_5.jpg", "l": "최종무드컷_5", "rd": "2차"}], "fix": true, "r1": [{"f": "07_mood_3.jpg", "l": "최종무드컷_3"}], "r2": [{"f": "07_mood_6.jpg", "l": "최종무드컷_6"}], "r3": [{"f": "07_mood_9.jpg", "l": "최종무드컷_9"}]}, {"n": "08", "p": "마스걸 아플리케 후드집업 · 네이비", "ex": "08_ex.png", "fit": "fit_4138.jpg", "p0": false, "ok": [{"f": "08_mood_8.jpg", "l": "최종무드컷_8", "rd": "2차"}, {"f": "08_mood_11.jpg", "l": "최종무드컷_11", "rd": "2차"}, {"f": "08_mood_14.jpg", "l": "최종무드컷_14", "rd": "2차"}, {"f": "08_mood_15.jpg", "l": "최종무드컷_15", "rd": "2차"}], "fix": false, "r1": [], "r2": [], "r3": []}, {"n": "09", "p": "마스걸 아플리케 후드집업 · 멜란지그레이", "ex": "09_ex.png", "fit": "fit_4028.jpg", "p0": false, "ok": [], "fix": true, "r1": [{"f": "09_mood_4.jpg", "l": "최종무드컷_4"}, {"f": "09_mood_5.jpg", "l": "최종무드컷_5"}], "r2": [{"f": "09_mood_8.jpg", "l": "최종무드컷_8"}], "r3": [{"f": "09_mood_13.jpg", "l": "최종무드컷_13"}]}, {"n": "10", "p": "마스걸 아플리케 후드집업 · 멜란지그레이", "ex": "10_ex.png", "fit": "fit_4028.jpg", "p0": false, "ok": [{"f": "10_mood_7.jpg", "l": "최종무드컷_7", "rd": "2차"}], "fix": false, "r1": [], "r2": [], "r3": []}, {"n": "11", "p": "마스걸 아플리케 후드집업 · 멜란지그레이", "ex": "11_ex.png", "fit": "fit_4028.jpg", "p0": false, "ok": [], "fix": true, "r1": [{"f": "11_mood_3.jpg", "l": "최종무드컷_3"}, {"f": "11_mood_4.jpg", "l": "최종무드컷_4"}], "r2": [{"f": "11_mood_5.jpg", "l": "최종무드컷_5"}, {"f": "11_mood_6.jpg", "l": "최종무드컷_6"}], "r3": [{"f": "11_mood_8.jpg", "l": "최종무드컷_8"}]}, {"n": "12", "p": "마스걸 아플리케 후드집업 · 멜란지그레이", "ex": "12_ex.png", "fit": "fit_4028.jpg", "p0": false, "ok": [], "fix": true, "r1": [{"f": "12_mood_3.jpg", "l": "최종무드컷_3"}], "r2": [{"f": "12_mood_6.jpg", "l": "최종무드컷_6"}], "r3": [{"f": "12_mood_7.jpg", "l": "최종무드컷_7"}]}, {"n": "13", "p": "마스걸 아플리케 후드집업 · 멜란지그레이", "ex": "13_ex.png", "fit": "fit_4028.jpg", "p0": false, "ok": [{"f": "13_mood_4.jpg", "l": "최종무드컷_4", "rd": "2차"}], "fix": false, "r1": [], "r2": [], "r3": []}, {"n": "14", "p": "마스걸 아플리케 후드집업 · 멜란지그레이", "ex": "14_ex.png", "fit": "fit_4028.jpg", "p0": false, "ok": [], "fix": true, "r1": [{"f": "14_mood_2.jpg", "l": "최종무드컷_2"}], "r2": [{"f": "14_mood_4.jpg", "l": "최종무드컷_4"}], "r3": [{"f": "14_mood_7.jpg", "l": "최종무드컷_7"}]}, {"n": "15", "p": "마스걸 아플리케 후드집업 · 멜란지그레이", "ex": "15_ex.png", "fit": "fit_4028.jpg", "p0": false, "ok": [{"f": "15_mood_6.jpg", "l": "최종무드컷_6", "rd": "2차"}, {"f": "15_mood_10.jpg", "l": "최종무드컷_10", "rd": "2차"}, {"f": "15_mood_11.jpg", "l": "최종무드컷_11", "rd": "2차"}, {"f": "15_mood_12.jpg", "l": "최종무드컷_12", "rd": "2차"}], "fix": true, "r1": [{"f": "15_mood_3.jpg", "l": "최종무드컷_3"}], "r2": [{"f": "15_mood_5.jpg", "l": "최종무드컷_5-1"}, {"f": "15_mood_9.jpg", "l": "최종무드컷_9"}], "r3": [{"f": "15_mood_5_2.jpg", "l": "최종무드컷_5-2"}, {"f": "15_mood_15.jpg", "l": "최종무드컷_15"}]}, {"n": "16", "p": "마스걸 아플리케 후드집업 · 멜란지그레이", "ex": "16_ex.png", "fit": "fit_4028.jpg", "p0": false, "ok": [], "fix": true, "r1": [{"f": "16_mood_3.jpg", "l": "최종무드컷_3"}], "r2": [{"f": "16_mood_8.jpg", "l": "최종무드컷_8", "gone": 1}, {"f": "16_mood_10.jpg", "l": "최종무드컷_10"}], "r3": [{"f": "16_mood_16.jpg", "l": "최종무드컷_16"}]}, {"n": "17", "p": "마스걸즈 원숄더 스웻셔츠 · 스카이블루", "ex": "17_ex.png", "fit": "fit_4060.jpg", "p0": false, "ok": [{"f": "17_mood_10.jpg", "l": "최종무드컷_10", "rd": "2차"}], "fix": false, "r1": [], "r2": [], "r3": []}, {"n": "18", "p": "마스걸즈 원숄더 스웻셔츠 · 스카이블루", "ex": "18_ex.png", "fit": "fit_4060.jpg", "p0": true, "ok": [{"f": "18_mood_1.jpg", "l": "최종무드컷_1", "rd": "처음부터"}, {"f": "18_mood_2.jpg", "l": "최종무드컷_2", "rd": "처음부터"}, {"f": "18_mood_3.jpg", "l": "최종무드컷_3", "rd": "처음부터"}, {"f": "18_mood_5.jpg", "l": "최종무드컷_5", "rd": "처음부터"}], "fix": false, "r1": [], "r2": [], "r3": []}, {"n": "19", "p": "마스걸즈 원숄더 스웻셔츠 · 스카이블루", "ex": "19_ex.png", "fit": "fit_4060.jpg", "p0": false, "ok": [{"f": "19_mood_5.jpg", "l": "최종무드컷_5", "rd": "2차"}], "fix": false, "r1": [], "r2": [], "r3": []}, {"n": "20", "p": "마스걸즈 원숄더 스웻셔츠 · 스카이블루", "ex": "20_ex.png", "fit": "fit_4060.jpg", "p0": false, "ok": [{"f": "20_mood_6.jpg", "l": "최종무드컷_6", "rd": "2차"}], "fix": false, "r1": [], "r2": [], "r3": []}, {"n": "21", "p": "마스걸즈 원숄더 스웻셔츠 · 스카이블루", "ex": "21_ex.png", "fit": "fit_4060.jpg", "p0": false, "ok": [{"f": "21_mood_21.jpg", "l": "최종무드컷_21", "rd": "2차"}], "fix": false, "r1": [], "r2": [], "r3": []}, {"n": "22", "p": "마스걸즈 후디 · 스카이블루", "ex": "22_ex.png", "fit": "fit_4120.jpg", "p0": false, "ok": [], "fix": true, "r1": [{"f": "22_mood_1.jpg", "l": "최종무드컷_1"}], "r2": [{"f": "22_mood_6.jpg", "l": "최종무드컷_6"}], "r3": [{"f": "22_mood_7.jpg", "l": "최종무드컷_7"}]}, {"n": "23", "p": "마스걸즈 후디 · 스카이블루", "ex": "23_ex.png", "fit": "fit_4120.jpg", "p0": false, "ok": [{"f": "23_mood_6.jpg", "l": "최종무드컷_6", "rd": "2차"}], "fix": false, "r1": [], "r2": [], "r3": []}, {"n": "24", "p": "마스걸즈 후디 · 스카이블루", "ex": "24_ex.png", "fit": "fit_4120.jpg", "p0": false, "ok": [], "fix": true, "r1": [{"f": "24_mood_2.jpg", "l": "최종무드컷_2"}], "r2": [{"f": "24_mood_10.jpg", "l": "최종무드컷_10"}], "r3": [{"f": "24_mood_12.jpg", "l": "최종무드컷_12"}, {"f": "24_mood_14.jpg", "l": "최종무드컷_14"}]}, {"n": "25", "p": "마스걸즈 후디 · 스카이블루", "ex": "25_ex.png", "fit": "fit_4120.jpg", "p0": false, "ok": [{"f": "25_mood_8.jpg", "l": "최종무드컷_8", "rd": "1차"}, {"f": "25_mood_5.jpg", "l": "최종무드컷_5", "rd": "2차"}], "fix": false, "r1": [], "r2": [], "r3": []}, {"n": "26", "p": "마스걸즈 후디 · 차콜", "ex": "26_ex.png", "fit": "fit_4077.jpg", "p0": false, "ok": [], "fix": true, "r1": [{"f": "26_mood_3.jpg", "l": "최종무드컷_3"}], "r2": [{"f": "26_mood_7.jpg", "l": "최종무드컷_7"}], "r3": [{"f": "26_mood_11.jpg", "l": "최종무드컷_11"}]}, {"n": "27", "p": "마스걸즈 후디 · 차콜", "ex": "27_ex.png", "fit": "fit_4077.jpg", "p0": false, "ok": [{"f": "27_mood_5.jpg", "l": "최종무드컷_5", "rd": "2차"}], "fix": false, "r1": [], "r2": [], "r3": []}, {"n": "28", "p": "마스걸즈 후디 · 차콜", "ex": "28_ex.png", "fit": "fit_4077.jpg", "p0": false, "ok": [], "fix": true, "r1": [{"f": "28_mood_2.jpg", "l": "최종무드컷_2"}, {"f": "28_mood_3.jpg", "l": "최종무드컷_3"}], "r2": [{"f": "28_mood_5.jpg", "l": "최종무드컷_5"}], "r3": [{"f": "28_mood_11.jpg", "l": "최종무드컷_11"}]}, {"n": "29", "p": "마스걸즈 후디 · 차콜", "ex": "29_ex.png", "fit": "fit_4077.jpg", "p0": false, "ok": [], "fix": true, "r1": [{"f": "29_mood_1.jpg", "l": "최종무드컷_1"}], "r2": [{"f": "29_mood_4.jpg", "l": "최종무드컷_4"}], "r3": [{"f": "29_mood_5.jpg", "l": "최종무드컷_5"}]}, {"n": "30", "p": "빈티지 럭비 티셔츠 (국내생산) · 레드", "ex": "30_ex.png", "fit": "fit_4067.jpg", "p0": true, "ok": [{"f": "30_mood_6.jpg", "l": "최종무드컷_6", "rd": "처음부터"}], "fix": false, "r1": [], "r2": [], "r3": []}, {"n": "31", "p": "빈티지 럭비 티셔츠 (국내생산) · 레드", "ex": "31_ex.png", "fit": "fit_4067.jpg", "p0": false, "ok": [{"f": "31_mood_5.jpg", "l": "최종무드컷_5", "rd": "2차"}], "fix": false, "r1": [], "r2": [], "r3": []}, {"n": "32", "p": "빈티지 럭비 티셔츠 (국내생산) · 레드", "ex": "32_ex.png", "fit": "fit_4067.jpg", "p0": true, "ok": [{"f": "32_mood_5.jpg", "l": "최종무드컷_5", "rd": "처음부터"}], "fix": false, "r1": [], "r2": [], "r3": []}, {"n": "33", "p": "빈티지 럭비 티셔츠 (중국생산) · 블랙", "ex": "33_ex.png", "fit": "fit_4300.jpg", "p0": true, "ok": [{"f": "33_mood_5.jpg", "l": "최종무드컷_5", "rd": "처음부터"}, {"f": "33_mood_6.jpg", "l": "최종무드컷_6", "rd": "처음부터"}], "fix": false, "r1": [], "r2": [], "r3": []}, {"n": "34", "p": "빈티지 럭비 티셔츠 (중국생산) · 블랙", "ex": "34_ex.png", "fit": "fit_4300.jpg", "p0": true, "ok": [{"f": "34_mood_5.jpg", "l": "최종무드컷_5", "rd": "처음부터"}], "fix": false, "r1": [], "r2": [], "r3": []}, {"n": "35", "p": "빈티지 럭비 티셔츠 (중국생산) · 블랙", "ex": "35_ex.png", "fit": "fit_4300.jpg", "p0": false, "ok": [], "fix": true, "r1": [{"f": "35_mood_3.jpg", "l": "최종무드컷_3"}, {"f": "35_mood_4.jpg", "l": "최종무드컷_4"}], "r2": [{"f": "35_mood_7.jpg", "l": "최종무드컷_7"}], "r3": [{"f": "35_mood_9.jpg", "l": "최종무드컷_9"}]}, {"n": "36", "p": "빈티지 럭비 티셔츠 (중국생산) · 블랙", "ex": "36_ex.png", "fit": "fit_4300.jpg", "p0": false, "ok": [], "fix": true, "r1": [{"f": "36_mood_3.jpg", "l": "최종무드컷_3"}], "r2": [{"f": "36_mood_8.jpg", "l": "최종무드컷_8"}], "r3": [{"f": "36_mood_9.jpg", "l": "최종무드컷_9"}]}, {"n": "37", "p": "빈티지 럭비 티셔츠 (중국생산) · 블랙", "ex": "37_ex.png", "fit": "fit_4301.jpg", "p0": true, "ok": [{"f": "37_mood_5.jpg", "l": "최종무드컷_5", "rd": "처음부터"}], "fix": false, "r1": [], "r2": [], "r3": []}, {"n": "38", "p": "빈티지 럭비 티셔츠 (중국생산) · 핑크", "ex": "38_ex.png", "fit": "fit_4085.jpg", "p0": true, "ok": [{"f": "38_mood_3.jpg", "l": "최종무드컷_3", "rd": "처음부터"}], "fix": false, "r1": [], "r2": [], "r3": []}, {"n": "39", "p": "빈티지 럭비 티셔츠 (중국생산) · 핑크", "ex": "39_ex.png", "fit": "fit_4085.jpg", "p0": false, "ok": [], "fix": true, "r1": [{"f": "39_mood_6.jpg", "l": "최종무드컷_6"}], "r2": [{"f": "39_mood_8.jpg", "l": "최종무드컷_8"}], "r3": [{"f": "39_mood_12.jpg", "l": "최종무드컷_12"}]}, {"n": "40", "p": "빈티지 럭비 티셔츠 (중국생산) · 핑크", "ex": "40_ex.png", "fit": "fit_4085.jpg", "p0": true, "ok": [{"f": "40_mood_4.jpg", "l": "최종무드컷_4", "rd": "처음부터"}], "fix": false, "r1": [], "r2": [], "r3": []}, {"n": "41", "p": "빈티지 럭비 티셔츠 (중국생산) · 핑크", "ex": "41_ex.png", "fit": "fit_4085.jpg", "p0": false, "ok": [{"f": "41_mood_6.jpg", "l": "최종무드컷_6", "rd": "2차"}], "fix": false, "r1": [], "r2": [], "r3": []}, {"n": "42", "p": "빈티지 럭비 티셔츠 (중국생산) · 핑크", "ex": "42_ex.png", "fit": "fit_4085.jpg", "p0": false, "ok": [], "fix": true, "r1": [{"f": "42_mood_3.jpg", "l": "최종무드컷_3"}, {"f": "42_mood_4.jpg", "l": "최종무드컷_4"}], "r2": [{"f": "42_mood_7.jpg", "l": "최종무드컷_7"}], "r3": [{"f": "42_mood_11.jpg", "l": "최종무드컷_11"}]}, {"n": "43", "p": "실켓 래글런 롱슬리브 · 네이비", "ex": "43_ex.png", "fit": "fit_4321.jpg", "p0": false, "ok": [], "fix": true, "r1": [{"f": "43_mood_2.jpg", "l": "최종무드컷_2"}], "r2": [{"f": "43_mood_3.jpg", "l": "최종무드컷_3"}], "r3": [{"f": "43_mood_5.jpg", "l": "최종무드컷_5"}]}, {"n": "44", "p": "실켓 래글런 롱슬리브 · 네이비", "ex": "44_ex.png", "fit": "fit_4320.jpg", "p0": false, "ok": [], "fix": true, "r1": [{"f": "44_mood_2.jpg", "l": "최종무드컷_2"}], "r2": [{"f": "44_mood_4.jpg", "l": "최종무드컷_4"}], "r3": [{"f": "44_mood_5.jpg", "l": "최종무드컷_5"}]}, {"n": "45", "p": "실켓 래글런 롱슬리브 · 네이비", "ex": "45_ex.png", "fit": "fit_4319.jpg", "p0": false, "ok": [{"f": "45_mood_2.jpg", "l": "최종무드컷_2", "rd": "2차"}], "fix": false, "r1": [], "r2": [], "r3": []}, {"n": "46", "p": "실켓 래글런 롱슬리브 · 네이비", "ex": "46_ex.png", "fit": "fit_4319.jpg", "p0": true, "ok": [{"f": "46_mood_2.jpg", "l": "최종무드컷_2", "rd": "처음부터"}], "fix": false, "r1": [], "r2": [], "r3": []}, {"n": "47", "p": "실켓 래글런 롱슬리브 · 블랙", "ex": "47_ex.png", "fit": "fit_4119.jpg", "p0": true, "ok": [{"f": "47_mood_3.jpg", "l": "최종무드컷_3", "rd": "처음부터"}], "fix": false, "r1": [], "r2": [], "r3": []}, {"n": "48", "p": "실켓 래글런 롱슬리브 · 블랙", "ex": "48_ex.png", "fit": "fit_4117.jpg", "p0": false, "ok": [{"f": "48_mood_9.jpg", "l": "최종무드컷_9", "rd": "2차"}], "fix": false, "r1": [], "r2": [], "r3": []}, {"n": "49", "p": "실켓 래글런 롱슬리브 · 블랙", "ex": "49_ex.png", "fit": "fit_4117.jpg", "p0": false, "ok": [], "fix": true, "r1": [{"f": "49_mood_1.jpg", "l": "최종무드컷_1"}, {"f": "49_mood_2.jpg", "l": "최종무드컷_2"}], "r2": [{"f": "49_mood_3.jpg", "l": "최종무드컷_3", "gone": 1}, {"f": "49_mood_4.jpg", "l": "최종무드컷_4"}], "r3": [{"f": "49_mood_5.jpg", "l": "최종무드컷_5"}]}];
 const IMGV = {"01_mood_5.jpg": 3, "03_mood_3.jpg": 2};
 const API = "https://script.google.com/macros/s/AKfycbzwPMgJHCCfs6ca9J6gLcrhaulzQAsgLM2bSrLj3gkWMEBByNWBbZx6zylDjvVUvMnR/exec";
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const stem = f => f.replace(/\.[^.]+$/, "");
-// 2차 기록 키: NN_r2_<파일 이름에서 NN_ 뺀 부분>  (어제 기록 키와 겹치지 않음)
-const keyOf = f => { const s = stem(f); return s.slice(0,2) + "_r2_" + s.slice(3); };
+// 3차 기록 키: NN_r3_<파일 이름에서 NN_ 뺀 부분>  (1차 NN_mood_K, 2차 NN_r2_mood_K 기록과 겹치지 않음, 그 행들은 읽기만 함)
+const keyOf = f => { const s = stem(f); return s.slice(0,2) + "_r3_" + s.slice(3); };
+const key2 = f => { const s = stem(f); return s.slice(0,2) + "_r2_" + s.slice(3); };
 const src = f => `img/${f}${IMGV[f] ? "?v=" + IMGV[f] : ""}`;
 const META = {};
-CUTS.forEach(c => [...c.r1, ...c.r2].forEach(g => { if (!g.gone) META[keyOf(g.f)] = {cut:c.n, label:(g.r2 ? "2차 " : "1차 ") + g.l}; }));
+CUTS.forEach(c => [["1차",c.r1],["2차",c.r2],["3차",c.r3]].forEach(([rd,l]) => l.forEach(g => { if (!g.gone) META[keyOf(g.f)] = {cut:c.n, label:"3차 검토 · " + rd + " " + g.l}; })));
 
-function genHTML(c, g){
+function genHTML(c, g, rd){
  const k = keyOf(g.f);
- // 1차 수정사항: 어제 기록(키 NN_mood_K)을 읽어서 고정 글로만 보여줌. 이 페이지는 그 키에 절대 쓰지 않음.
- const fixed = g.r2 ? "" : `<div class="fixed" data-old="${stem(g.f)}" hidden></div>`;
- const tag = g.gone ? ` <span class="gone-tag">· 최종검토에서 뺀 컷</span>` : (g.edited ? ` <span class="gone-tag">· 최종검토에서 수정됨</span>` : "");
+ // 지난 피드백: 1차 기록(NN_mood_K)·2차 기록(NN_r2_mood_K)을 읽어서 고정 글로만 보여줌. 이 페이지는 그 키에 쓰지 않음.
+ const fixed = rd === 3 ? "" : (rd === 1 ? `<div class="fixed" data-old="${stem(g.f)}" hidden></div>` : "") + `<div class="fixed r2n" data-old2="${key2(g.f)}" hidden></div>`;
+ const tag = g.gone ? ` <span class="gone-tag">· 최종검토에서 뺀 컷</span>` : "";
  if (g.gone) return `
   <div class="gen gone"><p class="lbl">${esc(g.l)}${tag}</p>
    <img src="${src(g.f)}" alt="${c.n} ${esc(g.l)}" loading="lazy" decoding="async">${fixed}</div>`;
@@ -1177,33 +136,48 @@ function genHTML(c, g){
 }
 function fillFixed(rows){
  const old = {};
- (rows || []).forEach(r => { if (/^\d{2}_mood_\d+$/.test(r.key)) old[r.key] = r; });
- document.querySelectorAll(".fixed[data-old]").forEach(el => {
-  const r = old[el.dataset.old], sec = el.closest("section");
+ (rows || []).forEach(r => { if (/^\d{2}_(r2_)?mood_\d+(_r\d)*$/.test(r.key)) old[r.key] = r; });
+ const put = (el, r, title, cls) => {
   const note = (r?.note || "").trim(), st = (r?.status || "").trim();
-  if (note || st) { el.className = "fixed"; el.innerHTML = `<b>1차 수정사항${st ? " · " + esc(st) : ""}</b>${esc(note)}`; el.hidden = false; }
-  else if (sec.classList.contains("passed")) { el.className = "fixed okn"; el.innerHTML = `<b>1차</b>처음부터 통과`; el.hidden = false; }
-  else el.hidden = true;
- });
+  if (!note && !st) { el.hidden = true; return; }
+  el.className = "fixed " + cls + (st === "보류" ? " hold" : st === "통과" ? " okn" : "");
+  el.innerHTML = `<b>${title}${st ? " · " + esc(st) : ""}</b>${esc(note)}`; el.hidden = false;
+ };
+ document.querySelectorAll(".fixed[data-old]").forEach(el => put(el, old[el.dataset.old], "1차 수정사항", ""));
+ document.querySelectorAll(".fixed[data-old2]").forEach(el => put(el, old[el.dataset.old2], "2차 피드백", "r2n"));
 }
 const list = document.getElementById("list");
-list.innerHTML = CUTS.map(c => `
-<section id="cut-${c.n}" class="${c.passed ? "passed" : ""}">
- <h2>${c.n}<span>${esc(c.p)}</span>${c.passed ? `<em class="badge">처음부터 통과</em>` : ""}</h2>
+const OK = CUTS.filter(c => c.ok.length && !c.fix), FIX = CUTS.filter(c => c.fix);
+const SHOW = 2;
+const okCard = c => `
+ <div class="okcard" id="ok-${c.n}">
+  <h3>${c.n}<span>${esc(c.p)}</span><em class="badge">${c.p0 ? "처음부터 통과" : (c.ok.some(g => g.rd === "2차") ? "2차 통과" : "1차 통과")}</em></h3>
+  <div class="okimgs">
+   <figure class="ex"><img src="${src(c.ex)}" alt="${c.n} 예시컷" loading="lazy" decoding="async"><figcaption>예시컷</figcaption></figure>
+   ${c.ok.map(g => `<figure><img src="${src(g.f)}" alt="${c.n} ${esc(g.l)}" loading="lazy" decoding="async"><figcaption>${g.rd === "처음부터" ? "" : g.rd + " "}${esc(g.l)}</figcaption></figure>`).join("")}
+  </div>
+ </div>`;
+const gw = (l, w) => `flex:0 0 auto;width:${l.length * (w + 14) - 14}px`;
+const fixSec = c => `
+<section id="cut-${c.n}" class="${c.fix ? "" : "passed"}">
+ <h2>${c.n}<span>${esc(c.p)}</span>${c.fix ? "" : `<em class="badge">${c.p0 ? "처음부터 통과" : (c.ok.some(g => g.rd === "2차") ? "2차 통과" : "1차 통과")}</em>`}</h2>
  <div class="row">
   <div class="refs">
    <div><p class="lbl">예시컷</p><img src="${src(c.ex)}" alt="${c.n} 예시컷" loading="lazy" decoding="async"></div>
    ${c.fit ? `<div><p class="lbl">실착용컷</p><img src="${src(c.fit)}" alt="${c.n} 실착용컷" loading="lazy" decoding="async"></div>` : ""}
   </div>
   <div class="sets">
-   <div class="grp r1" style="flex:${c.r2.length ? `0 1 ${Math.min(c.r1.length, 2) * 314}px` : "1 1 auto"}"><h3>1차 생성</h3><div class="gens">${c.r1.map(g => genHTML(c, g)).join("")}</div></div>
-   ${c.r2.length ? `<div class="grp r2" style="flex:1 1 314px"><h3>2차 피드백 수정</h3><div class="gens">${c.r2.map(g => genHTML(c, g)).join("")}</div></div>` : ""}
+   ${c.ok.length ? `<div class="grp okg" style="${gw(c.ok, 210)}"><h3>통과</h3><div class="gens">${c.ok.map(g => `<div class="gen okgen"><img src="${src(g.f)}" alt="${c.n} ${esc(g.l)}" loading="lazy" decoding="async"><p class="lbl">${g.rd === "처음부터" ? "" : g.rd + " "}${esc(g.l)}</p></div>`).join("")}</div></div>` : ""}
+   ${c.r1.length ? `<div class="grp r1" style="${gw(c.r1, 210)}"><h3>1차 생성</h3><div class="gens">${c.r1.map(g => genHTML(c, g, 1)).join("")}</div></div>` : ""}
+   ${c.r2.length ? `<div class="grp r2" style="${gw(c.r2, 210)}"><h3>2차 피드백 수정</h3><div class="gens">${c.r2.map(g => genHTML(c, g, 2)).join("")}</div></div>` : ""}
+   ${c.r3.length ? `<div class="grp r3" style="${gw(c.r3, 300)}"><h3>3차 피드백 수정</h3><div class="gens">${c.r3.map(g => genHTML(c, g, 3)).join("")}</div></div>` : ""}
   </div>
  </div>
-</section>`).join("");
+</section>`;
+list.innerHTML = CUTS.map(fixSec).join("");
 
 const state = {};
-const LS = "mood-confirm-r2";
+const LS = "mood-confirm-r3";
 try { Object.assign(state, JSON.parse(localStorage.getItem(LS) || "{}")); } catch(e) {}
 const saveLocal = () => { try { localStorage.setItem(LS, JSON.stringify(state)); } catch(e) {} };
 const NAME = {ok:"통과",fix:"수정",hold:"보류"};
@@ -1255,7 +229,7 @@ async function flush(){
  if (pending.size) flush();
 }
 function touch(k){
- if (PREVIEW) { state[k] = {...(state[k]||{}), updated: new Date().toISOString()}; summary(); setMsg(k, "미리보기: 저장 안 함"); return; }
+ if (PREVIEW) { state[k] = {...(state[k]||{}), updated: new Date().toISOString()}; summary(); return; }
  state[k] = {...(state[k]||{}), updated: new Date().toISOString()};
  saveLocal(); summary(); pending.add(k); savePending(); flush();
 }
@@ -1274,12 +248,12 @@ async function load(){
   });
   fillFixed(j.rows);
   saveLocal(); Object.keys(state).forEach(paint); summary();
-  setSync(PREVIEW ? "미리보기라 여기서 누른 건 시트에 저장 안 돼." : "", PREVIEW); flush();
+  setSync("", false); flush();
  } catch(e) { setSync("기록을 못 불러왔어. 새로고침해줘.", true); }
 }
 const timers = {};
 list.addEventListener("click", e => {
- const im = e.target.closest(".refs img,.gen img");
+ const im = e.target.closest(".refs img,.gen img,.okimgs img");
  if (im) { openBox(im); return; }
  const b = e.target.closest("button[data-v]"); if (!b) return;
  const k = b.closest(".gen").dataset.k;
