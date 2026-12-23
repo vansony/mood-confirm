@@ -26,7 +26,7 @@ section h2{font-size:18px;margin:0 0 12px;display:flex;gap:10px;align-items:cent
 section h2 span{font-size:14px;font-weight:400;color:var(--mute)}
 .badge{font-style:normal;font-size:13px;font-weight:700;color:#fff;background:var(--ok);border-radius:999px;padding:3px 12px}
 .row{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:20px;align-items:start}
-.sets{display:flex;gap:20px;align-items:flex-start}
+.sets{display:flex;flex-wrap:wrap;gap:20px 28px;align-items:flex-start}
 .refs{display:grid;gap:12px}
 .lbl{font-size:13px;color:var(--mute);margin:0 0 6px;font-weight:500}
 .grp{min-width:0}
@@ -80,7 +80,7 @@ textarea{font:inherit;font-size:16px;width:100%;min-height:64px;padding:10px;bor
 #box{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:9;display:flex;align-items:center;justify-content:center;overflow:auto;cursor:zoom-out}
 #box[hidden]{display:none}
 #box img{max-width:100vw;max-height:100vh;object-fit:contain}
-@media(max-width:800px){.row{grid-template-columns:1fr}.refs{grid-template-columns:1fr 1fr}main,header{padding-inline:8px}section{padding:10px}.sets{flex-direction:column}.sets,.grp{width:100%;flex:none!important}.gens{gap:10px}.gen{width:calc(50% - 5px)}}
+@media(max-width:800px){.row{grid-template-columns:1fr}.refs{grid-template-columns:1fr 1fr}main,header{padding-inline:8px}section{padding:10px}.sets{flex-direction:column}.sets,.grp{width:100%!important;flex:none!important}.gens{gap:10px}.gen{width:calc(50% - 5px)}}
 @media(prefers-reduced-motion:reduce){.gen img{transition:none}}
 </style>
 </head>
@@ -151,6 +151,7 @@ const okCard = c => `
    ${c.ok.map(g => `<figure><img src="${src(g.f)}" alt="${c.n} ${esc(g.l)}" loading="lazy" decoding="async"><figcaption>${g.rd === "처음부터" ? "" : g.rd + " "}${esc(g.l)}</figcaption></figure>`).join("")}
   </div>
  </div>`;
+const gw = l => `flex:0 0 auto;width:${l.length * 314 - 14}px`;
 const fixSec = c => `
 <section id="cut-${c.n}">
  <h2>${c.n}<span>${esc(c.p)}</span></h2>
@@ -160,9 +161,9 @@ const fixSec = c => `
    ${c.fit ? `<div><p class="lbl">실착용컷</p><img src="${src(c.fit)}" alt="${c.n} 실착용컷" loading="lazy" decoding="async"></div>` : ""}
   </div>
   <div class="sets">
-   ${c.r1.length ? `<div class="grp r1" style="flex:0 1 ${Math.min(c.r1.length, 2) * 314}px"><h3>1차 생성</h3><div class="gens">${c.r1.map(g => genHTML(c, g, 1)).join("")}</div></div>` : ""}
-   ${c.r2.length ? `<div class="grp r2" style="flex:0 1 ${Math.min(c.r2.length, 2) * 314}px"><h3>2차 피드백 수정</h3><div class="gens">${c.r2.map(g => genHTML(c, g, 2)).join("")}</div></div>` : ""}
-   ${c.r3.length ? `<div class="grp r3" style="flex:1 1 314px"><h3>3차 피드백 수정</h3><div class="gens">${c.r3.map(g => genHTML(c, g, 3)).join("")}</div></div>` : ""}
+   ${c.r1.length ? `<div class="grp r1" style="${gw(c.r1)}"><h3>1차 생성</h3><div class="gens">${c.r1.map(g => genHTML(c, g, 1)).join("")}</div></div>` : ""}
+   ${c.r2.length ? `<div class="grp r2" style="${gw(c.r2)}"><h3>2차 피드백 수정</h3><div class="gens">${c.r2.map(g => genHTML(c, g, 2)).join("")}</div></div>` : ""}
+   ${c.r3.length ? `<div class="grp r3" style="${gw(c.r3)}"><h3>3차 피드백 수정</h3><div class="gens">${c.r3.map(g => genHTML(c, g, 3)).join("")}</div></div>` : ""}
   </div>
  </div>
 </section>`;
