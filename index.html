@@ -62,7 +62,7 @@ textarea{font:inherit;font-size:16px;width:100%;min-height:64px;padding:10px;bor
 #box{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:9;display:flex;align-items:center;justify-content:center;overflow:auto;cursor:zoom-out}
 #box[hidden]{display:none}
 #box img{max-width:100vw;max-height:100vh;object-fit:contain}
-@media(max-width:800px){.pair{grid-template-columns:1fr}main,header{padding-inline:8px}section{padding:10px}.after .gens{gap:10px}.after .gens .gen{width:100%}.after .gens.multi .gen{width:calc(50% - 5px)}.after .gens.multi .btns{grid-template-columns:1fr}}
+@media(max-width:800px){.pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}main,header{padding-inline:8px}section{padding:10px}.after .gens{gap:10px}.after .gens .gen{width:100%}.btns{gap:4px}button{font-size:14px;padding:0}.fixed{font-size:13px;padding:8px}textarea{padding:8px}}
 @media(prefers-reduced-motion:reduce){.gen img{transition:none}}
 </style>
 </head>
