@@ -85,7 +85,7 @@ const META = {};
 CUTS.forEach(c => c.after.forEach(g => { META[g.k] = {cut:c.n, label:("피드백 수정 · " + g.l).slice(0,60)}; }));
 const genHTML = (c, g) => `
   <div class="gen" id="g-${g.k}" data-k="${g.k}">
-   <p class="lbl">${esc(g.l)}</p>
+   ${c.after.length > 1 ? `<p class="lbl">${esc(g.l)}</p>` : ""}
    <img src="${src(g.f)}" alt="${c.n} 수정 후 ${esc(g.l)}" loading="lazy" decoding="async">
    <div class="btns">
     <button class="b-ok" data-v="ok" type="button">통과</button>
